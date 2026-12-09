@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import AuthHeader from "../../components/auth/AuthHeader";
 import FormField from "../../components/auth/FormField";
 import PasswordField from "../../components/auth/PasswordField";
 import SubmitButton from "../../components/auth/SubmitButton";
 import AuthFooterLink from "../../components/auth/AuthFooterLink";
 import { panelVariants, itemVariants } from "../../components/auth/animations";
+import FormHint from "../../components/auth/FormHint";
 
 export default function RegisterPage() {
   const [form, setForm] = useState({
@@ -15,6 +17,8 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,8 +29,8 @@ export default function RegisterPage() {
     setErrors({});
     setLoading(true);
     try {
-      // TODO: اربطي هنا بالـ API بتاعك
       console.log("register", form);
+      navigate("/verify-email", { state: { email: form.email } });
     } finally {
       setLoading(false);
     }
@@ -41,7 +45,7 @@ export default function RegisterPage() {
       animate="show"
       exit="exit"
     >
-      <AuthHeader title="انشاء حساب جديد" subtitle="خطوات بسيطة تفصلك عن بيت احلامك!" />
+      <AuthHeader eyebrow="حساب جديد" title="انشاء حساب جديد" subtitle="خطوات بسيطة تفصلك عن بيت احلامك!" />
 
       <motion.div className="auth-form__row" variants={itemVariants}>
         <FormField label="الاسم الاول" id="firstName" value={form.firstName} onChange={handleChange} required />
@@ -61,6 +65,7 @@ export default function RegisterPage() {
       <PasswordField label="تأكيد كلمة المرور" id="confirmPassword" placeholder="••••••••" value={form.confirmPassword} onChange={handleChange} error={errors.confirmPassword} required />
 
       <SubmitButton loading={loading}>إنشاء حساب</SubmitButton>
+      <FormHint title="كلمة مرور قوية">استخدم 8 أحرف على الأقل، مع حروف وأرقام.</FormHint>
       <AuthFooterLink text="لديك حساب بالفعل؟" linkText="تسجيل الدخول!" to="/login" />
     </motion.form>
   );

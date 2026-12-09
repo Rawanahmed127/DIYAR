@@ -2,18 +2,13 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import DiyarLogo from "./DiyarLogo";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Menu,
-  X,
-  CircleUserRound,
-  Plus,
-  ChevronDown,
-} from "lucide-react";
+import { Menu, X, Heart, ChevronDown } from "lucide-react";
 
 const links = [
-  { to: "/properties?type=sale", label: "للبيع", type: "sale" },
-  { to: "/properties?type=rent", label: "للإيجار", type: "rent" },
-  { to: "/compounds", label: "كمباوندات" },
+  { to: "/properties?type=sale", label: "شراء", type: "sale" },
+  { to: "/properties?type=rent", label: "إيجار", type: "rent" },
+  { to: "/agents", label: "ابحث عن وكيل" },
+  { to: "/about", label: "عن ديار" },
 ];
 
 export default function Navbar() {
@@ -72,15 +67,14 @@ export default function Navbar() {
 
           {/* Desktop Actions */}
           <div className="navbar__actions">
-            <Link to="/login" className="btn-outline">
-              <CircleUserRound size={19} />
-              <span>تسجيل الدخول</span>
-            </Link>
+            <Link to="/favorites" className="navbar__fav">
+            <Heart size={18} />
+            <span>المفضلة</span>
+          </Link>
 
-            <Link to="/add-property" className="btn-solid">
-              <Plus size={19} />
-              <span>أضف عقارك</span>
-            </Link>
+          <Link to="/login" className="btn-outline">دخول</Link>
+
+          <Link to="/add-property" className="btn-solid">أضف عقارك</Link>
           </div>
 
           {/* Mobile Toggle */}
@@ -134,23 +128,14 @@ export default function Navbar() {
               </nav>
 
               <div className="navbar__mobile-actions">
-                <Link
-                  to="/login"
-                  className="btn-outline"
-                  onClick={close}
-                >
-                  <CircleUserRound size={19} />
-                  <span>تسجيل الدخول</span>
+                <Link to="/favorites" className="btn-outline" onClick={close}>
+                  <Heart size={18} />
+                  <span>المفضلة</span>
                 </Link>
 
-                <Link
-                  to="/add-property"
-                  className="btn-solid"
-                  onClick={close}
-                >
-                  <Plus size={19} />
-                  <span>أضف عقارك</span>
-                </Link>
+                <Link to="/login" className="btn-outline" onClick={close}>دخول</Link>
+
+                <Link to="/add-property" className="btn-solid" onClick={close}>أضف عقارك</Link>
               </div>
             </motion.div>
           )}

@@ -18,7 +18,6 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      // TODO: اربطي هنا بالـ API بتاعك
       console.log("login", form);
     } finally {
       setLoading(false);
@@ -34,8 +33,8 @@ export default function LoginPage() {
       animate="show"
       exit="exit"
     >
-      <AuthHeader title="مرحبا بك في DIYAR!" subtitle="ابحث عن بيت احلامك.." />
-
+      <AuthHeader eyebrow="تسجيل الدخول" title="مرحبا بك في DIYAR!" subtitle="ابحث عن بيت احلامك.." />
+      
       <FormField
         label="البريد الالكتروني"
         id="email"

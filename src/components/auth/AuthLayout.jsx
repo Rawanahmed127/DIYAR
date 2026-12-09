@@ -7,9 +7,10 @@ export default function AuthLayout({ children }) {
     <div className="site" dir="rtl">
       <Navbar />
       <main className="auth-page">
-        <section className="auth-card">
-          <div className="auth-card__form">{children}</div>
+        <section className="auth-shell">
+          {/* RTL: أول عنصر (الصورة) على اليمين، والفورم على الشمال */}
           <AuthImagePanel />
+          <div className="auth-shell__form">{children}</div>
         </section>
       </main>
       <Footer />
