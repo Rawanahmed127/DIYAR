@@ -32,6 +32,8 @@ import { member3Routes } from "./pages/member 3/routes";
 import AccountLayout from "./components/account/AccountLayout";
 import ProfilePage from "./pages/account/ProfilePage";
 import SecurityPage from "./pages/account/SecurityPage";
+import { member4Routes } from "./pages/member 4/routes";
+import { AppointmentsProvider } from "./pages/member 4/store";
 
 const authRoutes = [
   ["/login", LoginPage],
@@ -52,6 +54,7 @@ export default function App() {
   const contact = () => navigate("/contact");
 
   return (
+    <AppointmentsProvider>
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         {authRoutes.map(([path, Page]) => (
@@ -138,11 +141,13 @@ export default function App() {
           <Route path="security" element={<SecurityPage />} />
         </Route>
         {member3Routes}
+        {member4Routes}
         <Route path="/dashboard" element={<Navigate to="/owner" replace />} />
         <Route path="/add-property" element={<Navigate to="/owner/properties/new" replace />} />
 
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </AnimatePresence>
+    </AppointmentsProvider>
   );
 }
