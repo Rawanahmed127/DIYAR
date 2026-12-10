@@ -1,11 +1,13 @@
+import Navbar from "../../components/public/Navbar";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import Footer from "../../components/public/Footer";
+import "../../styles/pages.css";
 
 const css = `
-@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap");
 
 .dy-root {
-  --green: #1a4238;
+  --green: #183a30;
   --green-dark: #12302a;
   --ink: #12302a;
   --muted: #6b706c;
@@ -13,7 +15,7 @@ const css = `
   --surface: #ffffff;
   --border: #e2e4de;
   --footer-bg: #edefe8;
-  font-family: "Tajawal", system-ui, sans-serif;
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
@@ -30,11 +32,11 @@ const css = `
 .dy-nav { display: flex; gap: 40px; }
 .dy-header-inner { gap: 24px; }
 .dy-nav a, .dy-btn, .dy-fav { white-space: nowrap; }
-.dy-nav a { color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 500; }
+.dy-nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
 .dy-nav a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 6px; }
 .dy-actions { display: flex; align-items: center; gap: 16px; }
-.dy-fav { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: inherit; font-size: 17px; font-weight: 500; color: var(--ink); cursor: pointer; margin-inline-end: 12px; }
-.dy-btn { font: inherit; font-weight: 700; font-size: 17px; border-radius: 10px; cursor: pointer; padding: 0 28px; height: 48px; transition: background .15s, border-color .15s; }
+.dy-fav { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; margin-inline-end: 12px; }
+.dy-btn { font: inherit; font-weight: 700; font-size: 15px; border-radius: 10px; cursor: pointer; padding: 0 28px; height: 48px; transition: background .15s, border-color .15s; }
 .dy-btn-outline { background: var(--surface); color: var(--green); border: 1px solid var(--border); }
 .dy-btn-outline:hover { border-color: var(--green); }
 .dy-btn-solid { background: var(--green); color: #fff; border: 1px solid var(--green); }
@@ -42,13 +44,13 @@ const css = `
 
 /* Main */
 .dy-main { flex: 1; padding: 72px 0 80px; }
-.dy-title { font-size: 56px; font-weight: 800; line-height: 1.2; margin: 0 0 40px; color: var(--ink); }
-.dy-sub { font-size: 20px; color: var(--muted); margin: 0 0 48px; }
+.dy-title { font-size: 39px; font-weight: 800; line-height: 1.2; margin: 0 0 40px; color: var(--ink); }
+.dy-sub { font-size: 17px; color: var(--muted); margin: 0 0 48px; }
 .dy-form { display: flex; flex-direction: column; gap: 28px; }
 .dy-field { display: flex; flex-direction: column; gap: 14px; }
-.dy-label { font-size: 17px; font-weight: 700; color: var(--ink); }
+.dy-label { font-size: 15px; font-weight: 700; color: var(--ink); }
 .dy-input, .dy-textarea {
-  width: 100%; font: inherit; font-size: 18px; color: var(--ink);
+  width: 100%; font: inherit; font-size: 15px; color: var(--ink);
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
   padding: 0 28px; height: 80px; outline: none; transition: border-color .15s, box-shadow .15s;
 }
@@ -56,23 +58,23 @@ const css = `
 .dy-input::placeholder, .dy-textarea::placeholder { color: #8c918d; }
 .dy-input:focus, .dy-textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(26, 66, 56, .15); }
 .dy-input[dir="ltr"] { text-align: right; }
-.dy-submit { width: 100%; height: 72px; margin-top: 4px; font-size: 18px; border-radius: 10px; }
+.dy-submit { width: 100%; height: 72px; margin-top: 4px; font-size: 15px; border-radius: 10px; }
 .dy-submit:disabled { opacity: .7; cursor: default; }
-.dy-status { margin: 0; font-size: 17px; font-weight: 500; color: var(--green); }
+.dy-status { margin: 0; font-size: 15px; font-weight: 500; color: var(--green); }
 
 .dy-privacy { margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 36px 42px 40px; }
-.dy-privacy h2 { margin: 0 0 18px; font-size: 32px; font-weight: 800; color: var(--ink); }
-.dy-privacy p { margin: 0; font-size: 18px; line-height: 1.8; color: var(--muted); }
+.dy-privacy h2 { margin: 0 0 18px; font-size: 26px; font-weight: 800; color: var(--ink); }
+.dy-privacy p { margin: 0; font-size: 15px; line-height: 1.8; color: var(--muted); }
 
 /* Footer */
 .dy-footer { background: var(--footer-bg); padding: 40px 0 36px; }
 .dy-footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .dy-brand { display: flex; align-items: center; gap: 28px; }
-.dy-tagline { color: var(--muted); font-size: 17px; }
+.dy-tagline { color: var(--muted); font-size: 15px; }
 .dy-footer-links { display: flex; gap: 40px; padding-inline-end: 24px; }
-.dy-footer-links a { color: var(--ink); text-decoration: none; font-size: 17px; }
+.dy-footer-links a { color: var(--ink); text-decoration: none; font-size: 15px; }
 .dy-footer-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.dy-footer-bottom { display: flex; justify-content: space-between; margin-top: 44px; font-size: 15px; color: var(--muted); flex-wrap: wrap; gap: 12px; }
+.dy-footer-bottom { display: flex; justify-content: space-between; margin-top: 44px; font-size: 14px; color: var(--muted); flex-wrap: wrap; gap: 12px; }
 
 /* Focus */
 .dy-root a:focus-visible, .dy-root button:focus-visible { outline: 3px solid rgba(26, 66, 56, .35); outline-offset: 3px; border-radius: 8px; }
@@ -92,15 +94,15 @@ const css = `
   .dy-header-inner { height: 72px; }
   .dy-logo img { height: 44px !important; }
   .dy-fav span { display: none; }
-  .dy-btn { padding: 0 18px; height: 44px; font-size: 15px; }
+  .dy-btn { padding: 0 18px; height: 44px; font-size: 14px; }
   .dy-main { padding: 48px 0 56px; }
-  .dy-title { font-size: 36px; margin-bottom: 24px; }
-  .dy-sub { font-size: 17px; margin-bottom: 32px; }
-  .dy-input { height: 64px; font-size: 16px; padding: 0 20px; }
-  .dy-textarea { padding: 18px 20px; font-size: 16px; }
+  .dy-title { font-size: 30px; margin-bottom: 24px; }
+  .dy-sub { font-size: 15px; margin-bottom: 32px; }
+  .dy-input { height: 64px; font-size: 15px; padding: 0 20px; }
+  .dy-textarea { padding: 18px 20px; font-size: 15px; }
   .dy-privacy { padding: 24px; }
-  .dy-privacy h2 { font-size: 24px; }
-  .dy-privacy p { font-size: 16px; }
+  .dy-privacy h2 { font-size: 21px; }
+  .dy-privacy p { font-size: 15px; }
   .dy-footer-top, .dy-brand { flex-direction: column; align-items: flex-start; }
   .dy-footer-links { gap: 24px; padding: 0; flex-wrap: wrap; }
 }
@@ -110,7 +112,7 @@ const css = `
 `;
 
 export const HeartIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1a4238" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#183a30" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.9 3.6 4.8 6.8 4.8c2 0 3.6 1.1 5.2 3.1 1.6-2 3.2-3.1 5.2-3.1 3.2 0 5.1 3.1 4 6.3-1.7 4.8-9.2 9.4-9.2 9.4z" />
   </svg>
 );
@@ -163,24 +165,7 @@ export default function ContactPage({ onSuccess }) {
     <div className="dy-root" dir="rtl" lang="ar">
       <style>{css}</style>
 
-      <header className="dy-header">
-        <div className="dy-container dy-header-inner">
-          <Logo />
-          <nav className="dy-nav" aria-label="التنقل الرئيسي">
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>{l.label}</a>
-            ))}
-          </nav>
-          <div className="dy-actions">
-            <button type="button" className="dy-fav">
-              <HeartIcon />
-              <span>المفضلة</span>
-            </button>
-            <button type="button" className="dy-btn dy-btn-outline">دخول</button>
-            <button type="button" className="dy-btn dy-btn-solid">أضف عقارك</button>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="dy-main">
         <div className="dy-container">
@@ -225,25 +210,7 @@ export default function ContactPage({ onSuccess }) {
         </div>
       </main>
 
-      <footer className="dy-footer">
-        <div className="dy-container">
-          <div className="dy-footer-top">
-            <div className="dy-brand">
-              <Logo />
-              <span className="dy-tagline">أماكن أجمل. وحياة أفضل.</span>
-            </div>
-            <nav className="dy-footer-links" aria-label="روابط التذييل">
-              {FOOTER_LINKS.map((l) => (
-                <Link key={l.label} to={l.href}>{l.label}</Link>
-              ))}
-            </nav>
-          </div>
-          <div className="dy-footer-bottom">
-            <span>© 2026 ديار. جميع الحقوق محفوظة.</span>
-            <span>لخطوتك القادمة. · مصر</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

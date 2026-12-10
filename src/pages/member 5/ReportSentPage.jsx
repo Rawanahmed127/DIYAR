@@ -1,4 +1,6 @@
 import SentPage from "./SentPage";
+import Footer from "../../components/public/Footer";
+import "../../styles/pages.css";
 
 // نفس تصميم SentPage بنصوص "تم استلام بلاغك"
 export default function ReportSentPage({ onExplore = () => {}, onBack = () => {}, imageSrc }) {

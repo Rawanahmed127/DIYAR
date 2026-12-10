@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import DiyarLogo from "./DiyarLogo";
+import logo from "../../assets/diyar-logo-light.png";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
@@ -8,12 +8,11 @@ export default function Footer() {
       <div className="footer__inner">
         <div className="footer__brand">
           <Link to="/" className="footer__logo-link">
-            <DiyarLogo variant="footer" />
+            <img src={logo} alt="ديار" style={{ height: 56, width: "auto", display: "block" }} />
           </Link>
 
           <p>
-            اكتشف منزلك المثالي مع Diyar.
-            نوفر لك تجربة سهلة للبحث عن العقارات
+            اكتشف منزلك المثالي مع Diyar. نوفر لك تجربة سهلة للبحث عن العقارات
             المناسبة للبيع والإيجار.
           </p>
         </div>
@@ -24,6 +23,8 @@ export default function Footer() {
           <Link to="/properties">العقارات</Link>
           <Link to="/about">عن ديار</Link>
           <Link to="/contact">تواصل معنا</Link>
+          <Link to="/privacy">الخصوصية</Link>
+          <Link to="/terms">الشروط</Link>
         </div>
 
         <div className="footer__col">
@@ -34,13 +35,22 @@ export default function Footer() {
 
         <div className="footer__col">
           <h3>تواصل معنا</h3>
-          <span><Mail size={14} /> info@diyar.com</span>
-          <span><Phone size={14} /> <bdi dir="ltr">+20 100 000 0000</bdi></span>
-          <span><MapPin size={14} /> القاهرة، مصر</span>
+
+          <span>
+            <Mail size={14} /> info@diyar.com
+          </span>
+          <span>
+            <Phone size={14} /> <bdi dir="ltr">+20 100 000 0000</bdi>
+          </span>
+          <span>
+            <MapPin size={14} /> القاهرة، مصر
+          </span>
         </div>
       </div>
 
-      <div className="footer__bottom">© {new Date().getFullYear()} DIYAR. جميع الحقوق محفوظة.</div>
+      <div className="footer__bottom">
+        © {new Date().getFullYear()} DIYAR. جميع الحقوق محفوظة.
+      </div>
     </footer>
   );
 }

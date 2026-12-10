@@ -1,0 +1,20 @@
+/* شكل ناف صاحبتك بخط أصغر شوية (15px بدل 17px) */
+.navbar-wrapper { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+.navbar-wrapper .navbar__inner { max-width: 1440px; min-height: 80px; padding-inline: 64px; }
+.navbar-wrapper .navbar__logo { height: 50px; width: auto; display: block; }
+.navbar-wrapper .navbar__link,
+.navbar-wrapper .navbar__fav,
+.navbar-wrapper .btn-outline,
+.navbar-wrapper .btn-solid,
+.navbar-wrapper .navbar__mobile-link { font-size: 15px; }
+.navbar-wrapper .btn-outline,
+.navbar-wrapper .btn-solid { min-height: 44px; padding-inline: 24px; border-radius: 10px; }
+
+@media (max-width: 1024px) {
+  .navbar-wrapper .navbar__inner { padding-inline: 22px; }
+  .navbar-wrapper .btn-outline, .navbar-wrapper .btn-solid { padding-inline: 14px; }
+}
+@media (max-width: 820px) {
+  .navbar-wrapper .navbar__inner { min-height: 64px; padding-inline: 16px; }
+  .navbar-wrapper .navbar__logo { height: 40px; }
+}

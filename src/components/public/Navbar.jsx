@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import DiyarLogo from "./DiyarLogo";
+import logo from "../../assets/diyar-logo.png";
+import "../../styles/navbar.css";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Heart, ChevronDown } from "lucide-react";
 
@@ -40,7 +41,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link to="/" className="navbar__logo-link" onClick={close}>
-            <DiyarLogo />
+            <img src={logo} alt="ديار" className="navbar__logo" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -68,7 +69,7 @@ export default function Navbar() {
           {/* Desktop Actions */}
           <div className="navbar__actions">
             <Link to="/favorites" className="navbar__fav">
-            <Heart size={18} />
+            <Heart size={22} strokeWidth={1.6} />
             <span>المفضلة</span>
           </Link>
 
@@ -129,7 +130,7 @@ export default function Navbar() {
 
               <div className="navbar__mobile-actions">
                 <Link to="/favorites" className="btn-outline" onClick={close}>
-                  <Heart size={18} />
+                  <Heart size={22} strokeWidth={1.6} />
                   <span>المفضلة</span>
                 </Link>
 
