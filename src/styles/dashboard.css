@@ -88,3 +88,6 @@
 .d3.adm-main{padding:20px 16px 56px}
 }
 .adm .footer bdi{white-space:nowrap}
+
+.d3 .avatar{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;border-radius:50%;background:#e9eee3;color:#183a30;font-style:normal;font-weight:700}
+.d3 .head .row{gap:8px}

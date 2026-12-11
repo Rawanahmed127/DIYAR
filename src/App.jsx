@@ -6,6 +6,17 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
+import RequireRole from "./components/RequireRole";
+import PropertiesPage from "./pages/public/PropertiesPage";
+import PropertyDetailsPage from "./pages/public/PropertyDetailsPage";
+import FavoritesPage from "./pages/public/FavoritesPage";
+import AdminUsers from "./pages/admin/AdminUsers";
+import { registerOwner } from "./data/users";
+import AgentsPage from "./pages/public/AgentsPage";
+import AboutPage from "./pages/public/AboutPage";
+import AdminReports from "./pages/admin/AdminReports";
+import { addReport } from "./data/reports";
+import IndexPage from "./pages/public/IndexPage";
 import AuthLayout from "./components/auth/AuthLayout";
 
 import LoginPage from "./pages/public/LoginPage";
@@ -28,8 +39,23 @@ import DeletedPage from "./pages/member 5/DeletedPage";
 import SessionEndedPage from "./pages/member 5/SessionEndedPage";
 import InquirySentPage from "./pages/member 5/InquirySentPage";
 
-import { member3Routes } from "./pages/member 3/routes";
-import { member4Routes } from "./pages/member 4/routes";
+import OwnerDashboard from './pages/member 3/OwnerDashboard';
+import PropertyForm from './pages/member 3/PropertyForm';
+import Submitted from './pages/member 3/Submitted';
+import AdminDashboard from './pages/member 3/AdminDashboard';
+import ReviewQueue from './pages/member 3/ReviewQueue';
+import ReviewListing from './pages/member 3/ReviewListing';
+import Member4Layout from './components/member4/Member4Layout';
+import BookViewing from './pages/member 4/BookViewing';
+import MyViewings from './pages/member 4/MyViewings';
+import SavedSearches from './pages/member 4/SavedSearches';
+import NotificationsCenter from './pages/member 4/NotificationsCenter';
+import NoNotifications from './pages/member 4/NoNotifications';
+import Inbox from './pages/member 4/Inbox';
+import ReplySent from './pages/member 4/ReplySent';
+import ConfirmEndSession from './pages/member 4/ConfirmEndSession';
+import ViewingRequestSent from './pages/member 4/ViewingRequestSent';
+import ViewingCancelled from './pages/member 4/ViewingCancelled';
 import AccountLayout from "./components/account/AccountLayout";
 import ProfilePage from "./pages/account/ProfilePage";
 import SecurityPage from "./pages/account/SecurityPage";
@@ -89,7 +115,7 @@ export default function App() {
           path="/report"
           element={
             <ReportPage
-              onSubmitted={() => navigate("/report-sent", { replace: true })}
+              onSubmitted={(f) => { addReport(f, new URLSearchParams(location.search).get("property") || ""); navigate("/report-sent", { replace: true }); }}
               onBack={back}
             />
           }
@@ -101,7 +127,7 @@ export default function App() {
         <Route
           path="/register-owner"
           element={
-            <OwnerRegisterPage onSubmit={async () => navigate("/login")} />
+            <OwnerRegisterPage onSubmit={async (d) => { registerOwner(d); navigate("/login", { state: { notice: "تم استلام طلبك. سيتمكن حسابك من نشر الإعلانات بعد موافقة الإدارة." } }); }} />
           }
         />
         <Route
@@ -138,12 +164,52 @@ export default function App() {
           <Route index element={<ProfilePage />} />
           <Route path="security" element={<SecurityPage />} />
         </Route>
-        {member3Routes}
-        {member4Routes}
+
+        {/* member 3: المالك والأدمن */}
+        <Route path="/" element={<IndexPage />} />
+        <Route path="/properties" element={<PropertiesPage />} />
+        <Route path="/property/:id" element={<PropertyDetailsPage />} />
+        <Route path="/agents" element={<AgentsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/search" element={<Navigate to="/properties" replace />} />
+
+        <Route element={<RequireRole role="owner" />}>
+        <Route path="/owner" element={<OwnerDashboard />} />
+        <Route path="/owner/properties/new" element={<PropertyForm />} />
+        <Route path="/owner/properties/:id/edit" element={<PropertyForm />} />
+        <Route path="/owner/submitted" element={<Submitted />} />
+        </Route>
+        <Route element={<RequireRole role="admin" />}>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/reviews" element={<ReviewQueue />} />
+        <Route path="/admin/reviews/:id" element={<ReviewListing />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/reports" element={<AdminReports />} />
+        </Route>
+
+        {/* member 4: المعاينات والتنبيهات */}
+        <Route element={<Member4Layout />}>
+          <Route path="/book-viewing/:propertyId?" element={<BookViewing />} />
+          <Route path="/my-viewings" element={<MyViewings />} />
+          <Route path="/saved-searches" element={<SavedSearches />} />
+          <Route path="/notifications" element={<NotificationsCenter />} />
+          <Route path="/notifications/empty" element={<NoNotifications />} />
+          <Route path="/inbox" element={<Inbox />} />
+          <Route path="/reply-sent" element={<ReplySent />} />
+          <Route path="/confirm-end-session" element={<ConfirmEndSession />} />
+          <Route path="/viewing-request-sent" element={<ViewingRequestSent />} />
+          <Route path="/viewing-cancelled" element={<ViewingCancelled />} />
+        </Route>
+
+        {/* لينكات سايدبار الحساب */}
+        <Route path="/account/notifications" element={<Navigate to="/notifications" replace />} />
+        <Route path="/account/saved-searches" element={<Navigate to="/saved-searches" replace />} />
+        <Route path="/account/properties" element={<Navigate to="/owner" replace />} />
         <Route path="/dashboard" element={<Navigate to="/owner" replace />} />
         <Route path="/add-property" element={<Navigate to="/owner/properties/new" replace />} />
 
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
   );

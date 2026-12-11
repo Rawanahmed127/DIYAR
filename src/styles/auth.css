@@ -275,3 +275,5 @@ body {
   .field .otp { gap: 8px; }
   .field .otp__box { height: 48px; font-size: 18px; }
 }
+.auth-form__demo{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:#e9eee3;color:#183a30;font-size:13px;line-height:1.7}
+.auth-form__demo--err{background:#f8e9e6;color:#9d3b30}

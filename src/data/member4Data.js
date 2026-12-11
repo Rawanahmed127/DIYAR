@@ -1,5 +1,6 @@
 // بيانات تجريبية (Mock) لحد ما الـ Backend يجهز
 import villaImg from '../assets/Modern-villa.png';
+import { getProperty as mainProperty, formatPrice } from './properties';
 
 const today = new Date();
 const dayOffset = (n) => {
@@ -41,7 +42,11 @@ export const properties = [
   },
 ];
 
-export const getProperty = (id) => properties.find((p) => p.id === Number(id)) || properties[0];
+export const getProperty = (id) => {
+  const x = mainProperty(id);
+  if (!x) return properties.find((p) => p.id === Number(id)) || properties[0];
+  return { id: Number(x.id), title: x.title, location: `${x.district}، ${x.city}`, price: formatPrice(x), beds: x.beds, area: x.area, image: x.image, owner: 'مالك العقار' };
+};
 
 export const timeSlots = ['10:00 ص', '11:00 ص', '12:00 م', '1:00 م', '3:00 م', '4:00 م', '5:00 م', '7:00 م'];
 

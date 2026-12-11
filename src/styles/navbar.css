@@ -18,3 +18,12 @@
   .navbar-wrapper .navbar__inner { min-height: 64px; padding-inline: 16px; }
   .navbar-wrapper .navbar__logo { height: 40px; }
 }
+/* قائمة المستخدم */
+.umenu{position:relative}
+.umenu__btn{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid #dfe2da;border-radius:10px;background:#fff;color:#183a30;font:inherit;font-size:15px;cursor:pointer}
+.umenu__btn i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#183a30;color:#fff;font-style:normal;font-size:13px;font-weight:700}
+.umenu__list{position:absolute;top:calc(100% + 8px);inset-inline-start:0;z-index:300;min-width:210px;padding:8px;border:1px solid #dfe2da;border-radius:12px;background:#fff;box-shadow:0 12px 32px rgba(24,58,48,.12);display:flex;flex-direction:column}
+.umenu__list a,.umenu__list button{padding:10px 12px;border:0;border-radius:8px;background:none;color:#183a30;font:inherit;font-size:14px;text-align:start;text-decoration:none;cursor:pointer}
+.umenu__list a:hover,.umenu__list button:hover{background:#f1f3ee}
+.umenu__list button{margin-top:4px;border-top:1px solid #ecede6;border-radius:0 0 8px 8px;color:#9d3b30}
+.navbar__mobile-actions .umenu__list{position:static;box-shadow:none;margin-top:8px}

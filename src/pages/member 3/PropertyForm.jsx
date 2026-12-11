@@ -54,7 +54,8 @@ function Form({ initial, editing }) {
     if (!f.images.length) er.images = 'أضف صورة واحدة على الأقل';
     setErrors(er);
     if (Object.keys(er).length) return setMsg('راجع الحقول المطلوبة.');
-    const item = saveListing({ ...f, price: Number(f.price), status: 'pending' });
+    const isEdit = editing && ['active', 'inactive'].includes(initial.status);
+    const item = saveListing({ ...f, price: Number(f.price), status: 'pending', request: isEdit ? 'edit' : 'new', decision: undefined });
     navigate('/owner/submitted', { state: { id: item.id } });
   };
 

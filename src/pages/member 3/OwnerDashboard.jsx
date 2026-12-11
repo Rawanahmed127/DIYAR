@@ -6,10 +6,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Badge from '../../components/dashboard/Badge';
 import Layout from '../../components/dashboard/DashboardLayout';
 import Modal from '../../components/dashboard/Modal';
-import { money, patch, remove, useListings } from '../../data/listings';
+import { REQUESTS, money, remove, requestChange, useListings } from '../../data/listings';
 
 export default function OwnerDashboard() {
   const mine = useListings().filter((x) => x.owner === 'عمر حسن');
+  const published = (x) => x.status === 'active' || x.status === 'inactive';
   const [filter, setFilter] = useState('all');
   const [target, setTarget] = useState(null);
   const navigate = useNavigate();
@@ -36,13 +37,17 @@ export default function OwnerDashboard() {
             <img src={p.images[0]} alt="" />
             <div className="grow"><b>{p.title}</b><small className="muted">{money(p.price)}، {p.city}</small></div>
             <Badge status={p.status} />
+            {p.request && <span className="badge pending">بانتظار الإدارة: {REQUESTS[p.request]}</span>}
             <small>{p.views} مشاهدة، {p.inquiries || 0} استفسار</small>
-            <div className="row">
-              <Link className="link" to={`/owner/properties/${p.id}/edit`}>تعديل</Link>
-              {p.status === 'active' && <button className="link" onClick={() => patch(p.id, { status: 'inactive' })}>إيقاف</button>}
-              {p.status === 'inactive' && <button className="link" onClick={() => patch(p.id, { status: 'active' })}>تفعيل</button>}
-              <button className="link red" onClick={() => setTarget(p)}>حذف</button>
-            </div>
+            {!p.request && (
+              <div className="row">
+                <Link className="link" to={`/owner/properties/${p.id}/edit`}>تعديل</Link>
+                {p.status === 'active' && <button className="link" onClick={() => requestChange(p.id, 'deactivate')}>طلب إيقاف</button>}
+                {p.status === 'inactive' && <button className="link" onClick={() => requestChange(p.id, 'activate')}>طلب تفعيل</button>}
+                <button className="link red" onClick={() => setTarget(p)}>{published(p) ? 'طلب حذف' : 'حذف'}</button>
+              </div>
+            )}
+            {p.decision && <small className="red wide">رفضت الإدارة طلبك. {p.decision}</small>}
             {p.status === 'rejected' && <small className="red wide">{p.reason}: {p.note}</small>}
           </div>
         ))}
@@ -54,12 +59,12 @@ export default function OwnerDashboard() {
         ))}
       </section>
       {target && (
-        <Modal title="حذف هذا العقار نهائيًا؟" onClose={() => setTarget(null)}>
-          <p className="muted">راجع التفاصيل قبل المتابعة. لا يمكن التراجع عن الحذف.</p>
+        <Modal title={published(target) ? 'إرسال طلب حذف العقار؟' : 'حذف هذا العقار نهائيًا؟'} onClose={() => setTarget(null)}>
+          <p className="muted">{published(target) ? 'الحذف لا يتم إلا بعد موافقة الإدارة، ويبقى الإعلان منشورًا حتى ذلك الحين.' : 'راجع التفاصيل قبل المتابعة. لا يمكن التراجع عن الحذف.'}</p>
           <div className="card soft"><b>{target.title}</b><p className="muted">{money(target.price)}، {target.city}، {target.id}</p></div>
           <div className="note bad"><b>سيُحذف الإعلان وصوره ويُسحب من قائمة المراجعة.</b><br />إذا كنت تريد تغيير البيانات فقط، استخدم «تعديل» بدلًا من الحذف.</div>
           <div className="row">
-            <button className="btn danger grow" onClick={() => { remove(target.id); navigate('/deleted'); }}>حذف العقار نهائيًا</button>
+            <button className="btn danger grow" onClick={() => { if (published(target)) { requestChange(target.id, 'delete'); setTarget(null); } else { remove(target.id); navigate('/deleted'); } }}>{published(target) ? 'إرسال طلب الحذف' : 'حذف العقار نهائيًا'}</button>
             <button className="btn ghost" onClick={() => setTarget(null)}>الاحتفاظ بالعقار</button>
           </div>
         </Modal>

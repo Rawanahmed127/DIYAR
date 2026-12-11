@@ -1,20 +1,36 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "../../assets/diyar-logo.png";
+import logo from "../../assets/diyar-logo-transparent.png";
 import "../../styles/navbar.css";
+import UserMenu from "./UserMenu";
+import { useAuth } from "../../context/AuthContext";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Heart, ChevronDown } from "lucide-react";
 
-const links = [
-  { to: "/properties?type=sale", label: "شراء", type: "sale" },
-  { to: "/properties?type=rent", label: "إيجار", type: "rent" },
+const BASE_LINKS = [
+  { to: "/properties?deal=sale", label: "شراء", type: "sale" },
+  { to: "/properties?deal=rent", label: "إيجار", type: "rent" },
   { to: "/agents", label: "ابحث عن وكيل" },
   { to: "/about", label: "عن ديار" },
 ];
 
+// الروابط بتتغير حسب الدور: المالك يشوف "عقاراتي" بدل "ابحث عن وكيل"
+const linksFor = (role) =>
+  role === "owner" ? BASE_LINKS.map((l) => (l.to === "/agents" ? { to: "/owner", label: "عقاراتي" } : l)) : BASE_LINKS;
+
+const addAction = (role) =>
+  role === "admin" ? null
+  : role === "owner" ? { to: "/owner/properties/new", label: "إضافة عقار" }
+  : role === "buyer" ? { to: "/register-owner", label: "أضف عقارك" }
+  : { to: "/add-property", label: "أضف عقارك" };
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { user } = useAuth();
+  const links = linksFor(user?.role);
+  const add = addAction(user?.role);
+  const showFav = !user || user.role === "buyer";
 
   const close = () => setOpen(false);
 
@@ -22,7 +38,7 @@ export default function Navbar() {
     if (link.type) {
       return (
         location.pathname === "/properties" &&
-        new URLSearchParams(location.search).get("type") === link.type
+        new URLSearchParams(location.search).get("deal") === link.type
       );
     }
 
@@ -68,14 +84,16 @@ export default function Navbar() {
 
           {/* Desktop Actions */}
           <div className="navbar__actions">
+{showFav && (
             <Link to="/favorites" className="navbar__fav">
             <Heart size={22} strokeWidth={1.6} />
             <span>المفضلة</span>
           </Link>
+)}
 
-          <Link to="/login" className="btn-outline">دخول</Link>
+          {user ? <UserMenu /> : <Link to="/login" className="btn-outline">دخول</Link>}
 
-          <Link to="/add-property" className="btn-solid">أضف عقارك</Link>
+          {add && <Link to={add.to} className="btn-solid">{add.label}</Link>}
           </div>
 
           {/* Mobile Toggle */}
@@ -129,14 +147,16 @@ export default function Navbar() {
               </nav>
 
               <div className="navbar__mobile-actions">
+{showFav && (
                 <Link to="/favorites" className="btn-outline" onClick={close}>
                   <Heart size={22} strokeWidth={1.6} />
                   <span>المفضلة</span>
                 </Link>
+)}
 
-                <Link to="/login" className="btn-outline" onClick={close}>دخول</Link>
+                {user ? <UserMenu onNavigate={close} /> : <Link to="/login" className="btn-outline" onClick={close}>دخول</Link>}
 
-                <Link to="/add-property" className="btn-solid" onClick={close}>أضف عقارك</Link>
+                {add && <Link to={add.to} className="btn-solid" onClick={close}>{add.label}</Link>}
               </div>
             </motion.div>
           )}

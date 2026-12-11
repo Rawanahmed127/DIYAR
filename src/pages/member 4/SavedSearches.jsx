@@ -3,9 +3,10 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Icon from '../../components/member4/Icon';
 import Modal from '../../components/member4/Modal';
+import { searchToQuery } from '../../data/properties';
 import { useMember4 } from '../../context/Member4Context';
 
-const toQuery = (filters) => new URLSearchParams(filters).toString();
+const toQuery = searchToQuery;
 
 export default function SavedSearches() {
   const { savedSearches, toggleSearchAlert, removeSearch } = useMember4();

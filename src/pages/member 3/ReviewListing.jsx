@@ -1,33 +1,37 @@
 // صفحات 30 + 31 + 32 + 33
 import { useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Badge from '../../components/dashboard/Badge';
 import Layout from '../../components/dashboard/DashboardLayout';
 import Modal from '../../components/dashboard/Modal';
-import { money, patch, useListings } from '../../data/listings';
+import { REQUESTS, approve, kindOf, money, needsReview, reject as rejectItem, useListings } from '../../data/listings';
 
 export default function ReviewListing() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const p = useListings().find((x) => x.id === id);
   const [open, setOpen] = useState(!!useLocation().state?.reject);
   const [checked, setChecked] = useState(false);
   const [reason, setReason] = useState('صور غير كافية');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
+  const kind = p ? kindOf(p) : 'new';
+  const open_ = p ? needsReview(p) : false;
   if (!p) return <Layout role="admin"><p>الإعلان غير موجود. <Link to="/admin/reviews">قائمة المراجعة</Link></p></Layout>;
 
   const reject = (e) => {
     e.preventDefault();
     if (note.trim().length < 10) return setError('اكتب ملاحظة واضحة للمالك (10 أحرف على الأقل).');
-    patch(p.id, { status: 'rejected', reason, note });
+    rejectItem(p.id, { reason, note });
     setOpen(false);
+    navigate('/admin/reviews');
   };
 
   return (
     <Layout role="admin">
       <div className="head">
         <h1>مراجعة الإعلان {p.id}</h1>
-        <Badge status={p.status} />
+        <div className="row"><Badge status={p.status} />{open_ && <span className="badge pending">{REQUESTS[kind]}</span>}</div>
       </div>
       <div className="cols">
         <div>
@@ -43,18 +47,19 @@ export default function ReviewListing() {
         </div>
         <aside>
           <section className="card">
-            {p.status === 'pending' && <>
+            {open_ && <>
               <h2>قرار المراجعة</h2>
+              {kind !== 'new' && <p className="muted">طلب من المالك: <b>{REQUESTS[kind]}</b>. لا يتم تنفيذه إلا بموافقتك.</p>}
               <ul className="muted"><li>وضوح الصور وتطابقها مع الوصف</li><li>اكتمال المواصفات والموقع</li><li>وضوح السعر وتفاصيل الدفع</li></ul>
               <label className="note"><input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} /> راجعت بيانات الإعلان وصوره.</label>
-              <button className="btn block" disabled={!checked} onClick={() => patch(p.id, { status: 'active' })}>الموافقة ونشر الإعلان</button>
+              <button className="btn block" disabled={!checked} onClick={() => { approve(p.id); navigate('/admin/reviews'); }}>{{ delete: 'الموافقة وحذف الإعلان', deactivate: 'الموافقة وإيقاف الإعلان', activate: 'الموافقة وتفعيل الإعلان' }[kind] || 'الموافقة ونشر الإعلان'}</button>
               <button className="btn ghost block red" onClick={() => setOpen(true)}>رفض مع توضيح السبب</button>
             </>}
-            {p.status === 'active' && <>
+            {!open_ && p.status === 'active' && <>
               <h2>تم قبول الإعلان</h2>
               <div className="note"><b>الإعلان منشور الآن</b><br />تم إشعار {p.owner} بقبول الإعلان.</div>
             </>}
-            {p.status === 'rejected' && <>
+            {!open_ && p.status === 'rejected' && <>
               <h2>تم رفض الإعلان</h2>
               <div className="note bad"><b>{p.reason}</b><br />{p.note}</div>
               <p className="muted">تم إرسال السبب إلى المالك، ويمكنه تحديث الإعلان وإعادة إرساله.</p>
@@ -64,7 +69,7 @@ export default function ReviewListing() {
           <section className="card"><h2>صاحب الإعلان</h2><b>{p.owner}</b><p className="muted">مالك عقار · بريد موثّق</p></section>
         </aside>
       </div>
-      {open && p.status === 'pending' && (
+      {open && open_ && (
         <Modal title="رفض الإعلان" onClose={() => setOpen(false)}>
           <p className="muted">وضّح السبب ليساعد المالك على تصحيح الإعلان.</p>
           <form onSubmit={reject}>

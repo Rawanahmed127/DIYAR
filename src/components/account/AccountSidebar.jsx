@@ -1,4 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 const items = [
   { to: "/account", label: "البيانات الشخصية", end: true },
@@ -11,9 +12,10 @@ const items = [
 
 export default function AccountSidebar() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const handleLogout = () => {
-    // TODO: امسحي الـ token / الجلسة هنا
+    logout();
     navigate("/login");
   };
 

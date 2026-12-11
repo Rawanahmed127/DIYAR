@@ -59,8 +59,8 @@ export default function BookViewing() {
   return (
     <div className="container">
       <div className="page-head">
-        <Link to={`/property/${property.id}`} className="back-link">
-          <Icon name="arrowRight" size={16} /> رجوع لتفاصيل العقار
+        <Link to="/my-viewings" className="back-link">
+          <Icon name="arrowRight" size={16} /> رجوع لمعايناتي
         </Link>
         <h1>حجز معاينة</h1>
         <p>اختار اليوم والوقت المناسبين وهنبعت طلبك للمالك فورًا.</p>

@@ -1,0 +1,26 @@
+.pg{flex:1;background:#f9f9f6;color:#183a30;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px}
+.pg a{color:inherit}
+.pg__wrap{max-width:1240px;margin:0 auto;padding:36px 24px 72px}
+.pg__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.pg__head h1{margin:0;font-size:28px;line-height:1.4}.pg__head p{margin:2px 0 0;color:#68756f}
+.pg__tools{display:flex;gap:12px;align-items:center}
+.pg__sort{display:flex;align-items:center;gap:8px;color:#68756f}
+.pg select,.pg input{height:44px;padding:0 12px;border:1px solid #dfe2da;border-radius:10px;background:#fff;color:#183a30;font:inherit}
+.pg__toggle{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid #dfe2da;border-radius:10px;background:#fff;color:#183a30;font:inherit;cursor:pointer}
+.pg__layout{display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
+.pg__filters{position:sticky;top:104px;display:flex;flex-direction:column;gap:22px;padding:22px;border:1px solid #dfe2da;border-radius:14px;background:#fff}
+.pg__group h3{margin:0 0 10px;font-size:14px;color:#46544e}
+.pg__group select{width:100%}
+.pg__chips{display:flex;flex-wrap:wrap;gap:8px}
+.pg__chips button{padding:6px 16px;border:1px solid #dfe2da;border-radius:99px;background:#fff;color:#183a30;font:inherit;font-size:14px;cursor:pointer}
+.pg__chips button.on{border-color:#183a30;background:#183a30;color:#fff}
+.pg__range{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pg__range input{width:100%;min-width:0}
+.pg__clear{padding:10px 18px;border:1px solid #183a30;border-radius:10px;background:none;color:#183a30;font:inherit;font-weight:600;cursor:pointer}
+.pg__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.pg__empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:64px 24px;border:1px dashed #cfd6cb;border-radius:14px;text-align:center;color:#68756f}
+.pg__empty h2{margin:8px 0 0;color:#183a30;font-size:20px}.pg__empty p{margin:0 0 8px}
+@media(max-width:900px){
+.pg__layout{grid-template-columns:1fr}
+.pg__toggle{display:flex}
+.pg__filters{display:none;position:static}.pg__filters.open{display:flex}
+}

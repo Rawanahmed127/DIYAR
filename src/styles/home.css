@@ -1,0 +1,24 @@
+.hm__top{padding:40px 0 8px}
+.hm__top h1{margin:0 0 20px;font-size:30px;line-height:1.4}
+.hm__search{display:flex;align-items:center;gap:10px;max-width:640px;height:56px;padding:0 8px 0 18px;border:1px solid #dfe2da;border-radius:14px;background:#fff;color:#68756f;box-shadow:0 6px 22px rgba(24,58,48,.06)}
+.hm__search:focus-within{border-color:#183a30}
+.hm__search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:#183a30}
+.hm__search button{height:42px;padding:0 26px;border:0;border-radius:10px;background:#183a30;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.hm__shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.hm__shortcuts a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #dfe2da;border-radius:12px;background:#fff;transition:.2s}
+.hm__shortcuts a:hover{border-color:#183a30}
+.hm__shortcuts svg{flex-shrink:0;color:#183a30}
+.hm__shortcuts b{display:block;line-height:1.4}.hm__shortcuts small{color:#68756f}
+@media(max-width:900px){.hm__shortcuts{grid-template-columns:1fr 1fr}.hm__top h1{font-size:24px}}
+@media(max-width:520px){.hm__shortcuts{grid-template-columns:1fr}}
+.hm__stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;border:1px solid #dfe2da;border-radius:14px;background:#fff}
+.hm__stats div{padding:16px 22px;border-inline-start:1px solid #dfe2da}.hm__stats div:first-child{border:0}
+.hm__stats strong{display:block;font-size:24px}.hm__stats span{color:#68756f;font-size:13px}
+.hm__mine{display:flex;flex-direction:column;border:1px solid #dfe2da;border-radius:14px;background:#fff}
+.hm__mine a{display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid #ecede6}.hm__mine a:first-child{border:0}
+.hm__mine a:hover{background:#f9f9f6}
+.hm__mine img{width:84px;height:60px;object-fit:cover;border-radius:8px}
+.hm__mine div{flex:1;display:flex;flex-direction:column;min-width:0}.hm__mine small{color:#68756f}
+.hm__st{padding:2px 14px;border-radius:99px;background:#e9eee3;font-size:12px;white-space:nowrap}
+.hm__st.pending{background:#f8eed7;color:#7c5a1e}.hm__st.rejected{background:#f8e9e6;color:#9d3b30}
+@media(max-width:700px){.hm__stats{grid-template-columns:1fr 1fr}.hm__stats div:nth-child(3){border-inline-start:0}.hm__stats div:nth-child(n+3){border-top:1px solid #dfe2da}}
