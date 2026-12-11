@@ -1,139 +1,175 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, MapPin, CalendarCheck, MessageSquare, Check, ShieldCheck, BellRing, Video, Handshake } from "lucide-react";
+import { Search, ChevronDown, ArrowLeft } from "lucide-react";
 import Navbar from "../../components/public/Navbar";
 import Footer from "../../components/public/Footer";
 import PropertyCard from "../../components/public/PropertyCard";
-import { CITIES, DEALS, usePublished, TYPES } from "../../data/properties";
+import { CITIES, usePublished, TYPES } from "../../data/properties";
 import heroImg from "../../assets/Modern-villa.png";
-import "../../styles/landing.css";
-import "../../styles/property.css";
+import "../../styles/landing-page.css";
 
-const STEPS = [
-  [Search, "ابحث بالتفاصيل اللي تهمك", "حدد المنطقة والسعر وعدد الغرف، واحفظ بحثك لتصلك التنبيهات بالعقارات الجديدة."],
-  [CalendarCheck, "احجز معاينة", "اختار الموعد المناسب لك، سواء معاينة بالحضور أو مكالمة فيديو."],
-  [MessageSquare, "تواصل مع المالك مباشرة", "اسأل واتفق على التفاصيل من غير وسطاء، وتابع كل ردودك في مكان واحد."],
+// نطاقات السعر: القيمة بصيغة "أقل-أعلى" وبتتحول لـ min/max في البحث
+const PRICES = {
+  sale: [["", "أي سعر"], ["0-3000000", "حتى 3 مليون"], ["3000000-6000000", "من 3 إلى 6 مليون"], ["6000000-10000000", "من 6 إلى 10 مليون"], ["10000000-", "أكثر من 10 مليون"]],
+  rent: [["", "أي سعر"], ["0-15000", "حتى 15 ألف"], ["15000-30000", "من 15 إلى 30 ألف"], ["30000-", "أكثر من 30 ألف"]],
+};
+
+const HOODS = [
+  ["القاهرة الجديدة", 248],
+  ["الشيخ زايد", 186],
+  ["6 أكتوبر", 164],
 ];
 
-const WHY = [
-  [ShieldCheck, "إعلانات مراجعة", "كل إعلان يمر على فريق المراجعة قبل نشره."],
-  [Handshake, "تواصل مباشر", "تتكلم مع المالك نفسه بدون وسيط."],
-  [BellRing, "تنبيهات تهمك", "احفظ بحثك ويوصلك كل عقار جديد يطابقه."],
-  [Video, "معاينة بالطريقة اللي تناسبك", "بالحضور أو بمكالمة فيديو."],
-];
-
-// ظهور هادي للأقسام وقت التمرير
-const Reveal = ({ children, delay = 0 }) => (
-  <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay, ease: "easeOut" }}>
-    {children}
-  </motion.div>
-);
+const fade = (delay = 0) => ({
+  initial: { opacity: 0, y: 22 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.5, delay, ease: "easeOut" },
+});
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const all = usePublished();
   const [deal, setDeal] = useState("sale");
-  const featured = all.filter((p) => p.featured);
+  const [price, setPrice] = useState("");
+  const picks = [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, 3);
+
+  const changeDeal = (k) => {
+    setDeal(k);
+    setPrice("");
+  };
 
   const search = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const q = new URLSearchParams({ deal });
     ["city", "type"].forEach((k) => f.get(k) && q.set(k, f.get(k)));
+    if (price) {
+      const [min, max] = price.split("-");
+      if (min && min !== "0") q.set("min", min);
+      if (max) q.set("max", max);
+    }
     navigate(`/properties?${q}`);
   };
 
   return (
     <div className="site" dir="rtl">
       <Navbar />
-      <div className="lp">
-        <header className="lp-hero">
-          <div className="lp__wrap">
-            <div className="lp-hero__grid">
-              <div>
-                <span className="lp-hero__eyebrow">عقارات للبيع والإيجار في مصر</span>
-                <h1>ابحث عن البيت المناسب لك، بخطوات واضحة</h1>
-                <p>تصفح عقارات موثقة من ملاك حقيقيين، واحجز معاينتك وتابع استفساراتك من حساب واحد.</p>
-                <form className="lp-search" onSubmit={search}>
-                  <div className="lp-search__tabs" role="tablist">
-                    {Object.entries(DEALS).map(([k, v]) => (
-                      <button type="button" key={k} role="tab" aria-selected={deal === k} className={deal === k ? "on" : ""} onClick={() => setDeal(k)}>{v}</button>
-                    ))}
-                  </div>
-                  <div className="lp-search__row">
-                    <select name="city" aria-label="المنطقة" defaultValue=""><option value="">كل المناطق</option>{CITIES.map((c) => <option key={c}>{c}</option>)}</select>
-                    <select name="type" aria-label="نوع العقار" defaultValue=""><option value="">كل الأنواع</option>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-                    <button className="go" type="submit"><Search size={18} /> ابحث عن عقار</button>
-                  </div>
-                </form>
-              </div>
-              <motion.div className="lp-hero__img" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: "easeOut" }}><img src={heroImg} alt="فيلا حديثة بحديقة" /></motion.div>
-            </div>
-            <div className="lp-stats">
-              {[["+1,200", "عقار منشور"], ["+450", "مالك ووكيل"], ["6", "مناطق رئيسية"], ["48 ساعة", "متوسط مراجعة الإعلان"]].map(([n, l]) => (
-                <div key={l}><strong>{n}</strong><span>{l}</span></div>
-              ))}
+      <div className="lx">
+        {/* ===== الهيرو ===== */}
+        <header className="lx-hero">
+          <div className="lx-hero__box">
+            <motion.div className="lx-hero__img" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7 }}>
+              <img src={heroImg} alt="فيلا حديثة بحديقة وحمام سباحة" />
+            </motion.div>
+            <div className="lx-hero__text">
+              <span className="lx-hero__eyebrow">هنا تبدأ حكايتك الجديدة</span>
+              <h1>
+                ابحث عن مكان.
+                <br />
+                واجعله بيتك.
+              </h1>
+              <p>
+                من شقتك الأولى إلى بيت العمر.
+                <br />
+                اكتشف المكان الأنسب لك في أنحاء مصر.
+              </p>
+              <span className="lx-hero__pill">بيوت مختارة، وفرص حقيقية.</span>
             </div>
           </div>
+
+          <form className="lx-search" onSubmit={search}>
+            <div className="lx-search__top">
+              <div className="lx-search__tabs" role="tablist">
+                {[["sale", "شراء"], ["rent", "إيجار"]].map(([k, v]) => (
+                  <button type="button" key={k} role="tab" aria-selected={deal === k} className={deal === k ? "on" : ""} onClick={() => changeDeal(k)}>{v}</button>
+                ))}
+              </div>
+              <span className="lx-search__hint">بيت يناسب كل خطوة جديدة</span>
+            </div>
+            <div className="lx-search__row">
+              <label className="lx-field">
+                <small>الموقع</small>
+                <select name="city" defaultValue="">
+                  <option value="">المدينة أو الحي أو الكمبوند</option>
+                  {CITIES.map((c) => <option key={c}>{c}</option>)}
+                </select>
+                <ChevronDown size={14} />
+              </label>
+              <label className="lx-field">
+                <small>نوع العقار</small>
+                <select name="type" defaultValue="">
+                  <option value="">جميع أنواع العقارات</option>
+                  {Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+                <ChevronDown size={14} />
+              </label>
+              <label className="lx-field">
+                <small>نطاق السعر</small>
+                <select value={price} onChange={(e) => setPrice(e.target.value)}>
+                  {PRICES[deal].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+                <ChevronDown size={14} />
+              </label>
+              <button className="lx-search__go" type="submit"><Search size={16} /> ابحث عن عقار</button>
+            </div>
+          </form>
         </header>
 
-        <section>
-          <div className="lp__wrap">
-            <h2>تصفح حسب المنطقة</h2>
-            <p className="lead">اختار المنطقة اللي تحب تسكن فيها.</p>
-            <div className="lp-cities">
-              {CITIES.map((c) => <Link key={c} to={`/properties?city=${encodeURIComponent(c)}`}><MapPin size={14} style={{ marginInlineEnd: 6, verticalAlign: -2 }} />{c}</Link>)}
-            </div>
-          </div>
-        </section>
-
-        <section style={{ paddingTop: 0 }}>
-          <div className="lp__wrap">
-            <div className="lp__head">
-              <div><h2>عقارات مميزة</h2><p className="lead">اختيارات حديثة من الملاك.</p></div>
-              <Link className="more" to="/properties">عرض كل العقارات</Link>
-            </div>
-            <div className="lp-grid">{featured.map((p) => <PropertyCard key={p.id} property={p} />)}</div>
-          </div>
-        </section>
-
-        <section style={{ paddingTop: 0 }}>
-          <div className="lp__wrap">
-            <h2>إزاي تشتغل ديار</h2>
-            <p className="lead">من البحث لحد الاتفاق، في ثلاث خطوات.</p>
-            <div className="lp-steps">
-              {STEPS.map(([Icon, t, d]) => <div className="lp-step" key={t}><i><Icon size={22} /></i><h3>{t}</h3><p>{d}</p></div>)}
-            </div>
-          </div>
-        </section>
-
-        <section style={{ paddingTop: 0 }}>
-          <div className="lp__wrap">
-            <Reveal>
-              <h2>ليه ديار؟</h2>
-              <p className="lead">بحث أبسط وتجربة أوضح للمشتري والمالك.</p>
-            </Reveal>
-            <div className="lp-why">
-              {WHY.map(([Icon, t, d], i) => (
-                <Reveal key={t} delay={i * 0.08}><div className="lp-why__item"><Icon size={24} /><h3>{t}</h3><p>{d}</p></div></Reveal>
+        {/* ===== عقارات مختارة ===== */}
+        <section className="lx-sec">
+          <div className="lx-wrap">
+            <motion.div className="lx-head" {...fade()}>
+              <div>
+                <h2>مساحات جميلة. وبدايات أجمل.</h2>
+                <p>عقارات مختارة بعناية، جاهزة لخطواتك القادمة.</p>
+              </div>
+              <Link className="lx-btn-line" to="/properties">استكشف كل العقارات</Link>
+            </motion.div>
+            <div className="lx-grid">
+              {picks.map((p, i) => (
+                <motion.div key={p.id} {...fade(i * 0.08)}>
+                  <PropertyCard variant="landing" property={p} tag={i === 0 ? "مميز" : undefined} />
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="lp-owner lp-owner-wrap">
-          <div className="lp__wrap">
-            <div className="lp-owner__box">
+        {/* ===== الأحياء ===== */}
+        <section className="lx-sec">
+          <div className="lx-wrap">
+            <motion.div className="lx-head" {...fade()}>
               <div>
-                <h2>عندك عقار للبيع أو الإيجار؟</h2>
-                <p>أضف إعلانك في دقائق، ويتم نشره بعد مراجعة الإدارة.</p>
-                <Link className="lp-btn" to="/add-property">أضف عقارك</Link>
+                <h2>اكتشف الحي الذي يشبهك.</h2>
+                <p>خطوة أقرب إلى الحياة التي تتمناها.</p>
               </div>
-              <ul>
-                {["تابع المشاهدات والاستفسارات من لوحة واحدة", "استقبل طلبات المعاينة ورد عليها بسهولة", "عدّل إعلانك أو أوقفه في أي وقت"].map((t) => <li key={t}><Check size={18} />{t}</li>)}
-              </ul>
+            </motion.div>
+            <div className="lx-hoods">
+              {HOODS.map(([name, n], i) => (
+                <motion.div key={name} {...fade(i * 0.08)}>
+                  <Link className="lx-hood" to={`/properties?city=${encodeURIComponent(name)}`}>
+                    <small>{String(i + 1).padStart(2, "0")}</small>
+                    <strong>{name}</strong>
+                    <div><span>{n} عقارًا</span><ArrowLeft size={18} /></div>
+                  </Link>
+                </motion.div>
+              ))}
             </div>
+          </div>
+        </section>
+
+        {/* ===== أضف عقارك ===== */}
+        <section className="lx-sec lx-sec--last">
+          <div className="lx-wrap">
+            <motion.div className="lx-cta" {...fade()}>
+              <div>
+                <h2>عقارك. وبداية جديدة لغيرك.</h2>
+                <p>تواصل مع المهتمين، واعرض عقارك على ديار.</p>
+              </div>
+              <Link className="lx-cta__btn" to="/add-property">اعرض عقارك</Link>
+            </motion.div>
           </div>
         </section>
       </div>

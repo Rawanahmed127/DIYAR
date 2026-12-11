@@ -4,7 +4,11 @@ import { Check } from "lucide-react";
 import AccountShell from "../../components/account/AccountShell";
 import SelectField from "../../components/account/SelectField";
 import FormField from "../../components/auth/FormField";
-import { mockUser, cities, languages, accountTypes } from "../../data/mockAccount";
+import { mockUser, cities, languages } from "../../data/mockAccount";
+import { useAuth } from "../../context/AuthContext";
+import { useListings } from "../../data/listings";
+
+const ROLE_TYPE = { buyer: "مشتري / مستأجر", owner: "مالك عقار" };
 
 const pick = (u) => ({
   firstName: u.firstName,
@@ -16,7 +20,11 @@ const pick = (u) => ({
 });
 
 export default function ProfilePage() {
-  const [saved, setSaved] = useState(() => pick(mockUser));
+  const { user } = useAuth();
+  const owner = user?.role === "owner";
+  const mine = useListings();
+  const [first, ...rest] = (user?.name || "").split(" ");
+  const [saved, setSaved] = useState(() => ({ ...pick(mockUser), firstName: first || mockUser.firstName, lastName: rest.join(" ") || mockUser.lastName, accountType: ROLE_TYPE[user?.role] }));
   const [form, setForm] = useState(saved);
   const [message, setMessage] = useState("");
 
@@ -42,19 +50,28 @@ export default function ProfilePage() {
     <>
       <section className="account-card account-greeting">
         <h2>أهلًا، {saved.firstName}</h2>
-        <p className="account-greeting__email">{mockUser.email}</p>
+        <p className="account-greeting__email">{user?.email || mockUser.email}</p>
         <p className="account-greeting__since">عضو منذ {mockUser.memberSince}</p>
         <hr className="account-divider" />
         <dl className="account-stats">
-          <div><dt>المفضلة</dt><dd>{mockUser.stats.favorites}</dd></div>
-          <div><dt>المعاينات</dt><dd>{mockUser.stats.viewings}</dd></div>
-          <div><dt>بحث محفوظ</dt><dd>{mockUser.stats.savedSearches}</dd></div>
+          {owner ? (
+            <>
+              <div><dt>إعلاناتي</dt><dd>{mine.length}</dd></div>
+              <div><dt>الاستفسارات</dt><dd>{mine.reduce((t, x) => t + (x.inquiries || 0), 0)}</dd></div>
+            </>
+          ) : (
+            <>
+              <div><dt>المفضلة</dt><dd>{mockUser.stats.favorites}</dd></div>
+              <div><dt>المعاينات</dt><dd>{mockUser.stats.viewings}</dd></div>
+              <div><dt>بحث محفوظ</dt><dd>{mockUser.stats.savedSearches}</dd></div>
+            </>
+          )}
         </dl>
       </section>
 
       <section className="account-card account-card--soft account-privacy">
         <h2>بياناتك ليست إعلانًا.</h2>
-        <p>لا نعرض رقم هاتفك أو بريدك للملاك، إلا عند إرسال استفسار أو طلب معاينة.</p>
+        <p>{owner ? "لا نعرض رقم هاتفك أو بريدك للمشترين، إلا عند ردك على استفسار." : "لا نعرض رقم هاتفك أو بريدك للملاك، إلا عند إرسال استفسار أو طلب معاينة."}</p>
         <Link to="/account/security">يمكنك إدارة كلمة المرور والجلسات من إعدادات الأمان.</Link>
       </section>
     </>
@@ -78,7 +95,7 @@ export default function ProfilePage() {
           </div>
 
           <div className="account-email">
-            <FormField label="البريد الإلكتروني" id="email" type="email" value={mockUser.email} readOnly />
+            <FormField label="البريد الإلكتروني" id="email" type="email" value={user?.email || mockUser.email} readOnly />
             <div className="account-email__meta">
               {mockUser.emailVerified && (
                 <span className="badge"><Check size={12} strokeWidth={3} /> بريد موثّق</span>
@@ -95,7 +112,7 @@ export default function ProfilePage() {
 
           <div className="account-row">
             <SelectField label="اللغة المفضلة" id="language" options={languages} value={form.language} onChange={handleChange} />
-            <SelectField label="نوع الحساب" id="accountType" options={accountTypes} value={form.accountType} onChange={handleChange} />
+            <SelectField label="نوع الحساب" id="accountType" options={[ROLE_TYPE[user?.role] || ROLE_TYPE.buyer]} value={ROLE_TYPE[user?.role] || ROLE_TYPE.buyer} disabled />
           </div>
 
           <hr className="account-divider" />

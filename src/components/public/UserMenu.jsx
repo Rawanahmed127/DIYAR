@@ -4,8 +4,8 @@ import { ChevronDown } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 const MENUS = {
-  buyer: [["معايناتي", "/my-viewings"], ["الاستفسارات", "/inbox"], ["البحث المحفوظ", "/saved-searches"], ["التنبيهات", "/notifications"], ["حسابي", "/account"]],
-  owner: [["عقاراتي", "/owner"], ["إضافة عقار", "/owner/properties/new"], ["الاستفسارات", "/inbox"], ["حسابي", "/account"]],
+  buyer: [["معايناتي", "/my-viewings"], ["المفضلة", "/favorites"], ["البحث المحفوظ", "/saved-searches"], ["التنبيهات", "/notifications"], ["حسابي", "/account"]],
+  owner: [["عقاراتي", "/owner"], ["إضافة عقار", "/owner/properties/new"], ["الاستفسارات", "/inbox"], ["التنبيهات", "/notifications"], ["حسابي", "/account"]],
   admin: [["لوحة الإدارة", "/admin"], ["قائمة المراجعة", "/admin/reviews"]],
 };
 

@@ -5,19 +5,21 @@ import Icon from '../../components/member4/Icon';
 import Modal from '../../components/member4/Modal';
 import { EmptyNotifications } from './NoNotifications';
 import { useMember4 } from '../../context/Member4Context';
+import { useAuth } from '../../context/AuthContext';
 
 const typeIcon = { viewing: 'calendar', message: 'message', search: 'search', system: 'alert' };
 
-const filters = [
+const filtersFor = (role) => [
   { key: 'all', label: 'الكل' },
   { key: 'unread', label: 'غير مقروءة' },
-  { key: 'viewing', label: 'المعاينات' },
-  { key: 'message', label: 'الرسائل' },
+  ...(role === 'owner' ? [{ key: 'message', label: 'الاستفسارات' }] : [{ key: 'viewing', label: 'المعاينات' }]),
 ];
 
 export default function NotificationsCenter() {
   const { notifications, unreadCount, markRead, markAllRead, removeNotification, clearNotifications } = useMember4();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const filters = filtersFor(user?.role);
   const [filter, setFilter] = useState('all');
   const [confirmClear, setConfirmClear] = useState(false);
 

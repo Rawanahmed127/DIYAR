@@ -13,7 +13,7 @@ export default function AdminNavbar() {
         <b>{pathname.startsWith("/admin/reviews") ? "مراجعة الإعلانات" : "مساحة الإدارة"}</b>
         <small>{today}</small>
       </div>
-      <Link to="/contact" className="adm-site" aria-label="عرض الموقع">
+      <Link to="/properties" className="adm-site" aria-label="عرض الموقع">
         <ExternalLink size={16} /> <span>عرض الموقع</span>
       </Link>
       <Link to="/admin/reviews" className="adm-bell" aria-label={`إعلانات بانتظار المراجعة: ${pending}`}>

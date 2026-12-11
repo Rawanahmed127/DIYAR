@@ -4,6 +4,7 @@ import { Heart, BedDouble, Bath, Ruler, MapPin, CalendarCheck, Send, Building } 
 import Navbar from "../../components/public/Navbar";
 import Footer from "../../components/public/Footer";
 import PropertyCard from "../../components/public/PropertyCard";
+import { useAuth } from "../../context/AuthContext";
 import { DEALS, usePublished, TYPES, formatPrice, getProperty, toggleFavorite, useFavorites } from "../../data/properties";
 import "../../styles/property.css";
 import "../../styles/details.css";
@@ -16,6 +17,9 @@ export default function PropertyDetailsPage() {
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
   const [shot, setShot] = useState(0);
   const x = getProperty(id);
+  const { user } = useAuth();
+  // الحجز والاستفسار والمفضلة والإبلاغ للمشتري والزائر بس
+  const viewer = !user || user.role === "buyer";
 
   if (!x) {
     return (
@@ -64,9 +68,11 @@ export default function PropertyDetailsPage() {
                   <h1>{x.title}</h1>
                   <p><MapPin size={16} /> {x.district}، {x.city}</p>
                 </div>
-                <button type="button" className={`pd__fav ${faved ? "on" : ""}`} onClick={() => toggleFavorite(x.id)} aria-pressed={faved}>
+                {viewer && (
+                  <button type="button" className={`pd__fav ${faved ? "on" : ""}`} onClick={() => toggleFavorite(x.id)} aria-pressed={faved}>
                   <Heart size={18} fill={faved ? "currentColor" : "none"} /> {faved ? "في المفضلة" : "أضف للمفضلة"}
                 </button>
+                )}
               </div>
 
               <div className="pd__specs">
@@ -85,15 +91,24 @@ export default function PropertyDetailsPage() {
             <aside className="pd__side">
               <div className="pd__card">
                 <strong className="pd__price">{formatPrice(x)}</strong>
-                <Link className="pd__btn" to={`/book-viewing/${x.id}`}><CalendarCheck size={18} /> احجز معاينة</Link>
-                <form onSubmit={send}>
-                  <h2>أرسل استفسارًا للمالك</h2>
-                  <input name="name" placeholder="الاسم" value={form.name} onChange={change} required />
-                  <input name="phone" type="tel" placeholder="رقم الهاتف" value={form.phone} onChange={change} required />
-                  <textarea name="message" placeholder="اكتب رسالتك" rows="3" value={form.message} onChange={change} required />
-                  <button className="pd__btn pd__btn--ghost" type="submit"><Send size={16} /> إرسال الاستفسار</button>
-                </form>
-                <Link className="pd__report" to={`/report?property=${x.id}`}>الإبلاغ عن هذا الإعلان</Link>
+                {viewer ? (
+                  <>
+                    <Link className="pd__btn" to={`/book-viewing/${x.id}`}><CalendarCheck size={18} /> احجز معاينة</Link>
+                    <form onSubmit={send}>
+                      <h2>أرسل استفسارًا للمالك</h2>
+                      <input name="name" placeholder="الاسم" value={form.name} onChange={change} required />
+                      <input name="phone" type="tel" placeholder="رقم الهاتف" value={form.phone} onChange={change} required />
+                      <textarea name="message" placeholder="اكتب رسالتك" rows="3" value={form.message} onChange={change} required />
+                      <button className="pd__btn pd__btn--ghost" type="submit"><Send size={16} /> إرسال الاستفسار</button>
+                    </form>
+                    <Link className="pd__report" to={`/report?property=${x.id}`}>الإبلاغ عن هذا الإعلان</Link>
+                  </>
+                ) : (
+                  <>
+                    <p className="pd__note">{user.role === "owner" ? "أنت مسجّل كبائع، الحجز والاستفسار للمشترين. تقدر تتابع إعلاناتك من لوحتك." : "عرض للقراءة فقط من حساب الإدارة."}</p>
+                    <Link className="pd__btn pd__btn--ghost" to={user.role === "owner" ? "/owner" : "/admin/reviews"}>{user.role === "owner" ? "عقاراتي" : "قائمة المراجعة"}</Link>
+                  </>
+                )}
               </div>
             </aside>
           </div>

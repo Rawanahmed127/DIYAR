@@ -25,6 +25,8 @@
 .m4, .m4 * { box-sizing: border-box;
 }
 .m4 {
+  flex: 1;
+  padding-bottom: 72px;
   font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   color: var(--text);
   background: #f9f9f6;

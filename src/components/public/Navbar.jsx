@@ -21,7 +21,7 @@ const linksFor = (role) =>
 const addAction = (role) =>
   role === "admin" ? null
   : role === "owner" ? { to: "/owner/properties/new", label: "إضافة عقار" }
-  : role === "buyer" ? { to: "/register-owner", label: "أضف عقارك" }
+  : role === "buyer" ? null
   : { to: "/add-property", label: "أضف عقارك" };
 
 export default function Navbar() {

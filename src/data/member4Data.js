@@ -59,10 +59,17 @@ export const initialViewings = [
 
 export const initialNotifications = [
   { id: 1, type: 'viewing', title: 'تم تأكيد موعد المعاينة', body: 'المالك أكد معاينتك لفيلا الشيخ زايد.', time: 'منذ 10 دقائق', read: false, link: '/my-viewings' },
-  { id: 2, type: 'message', title: 'رسالة جديدة', body: 'منى خالد ردت على استفسارك بخصوص شقة التجمع.', time: 'منذ ساعة', read: false, link: '/inbox' },
   { id: 3, type: 'search', title: 'عقارات جديدة تطابق بحثك', body: '4 عقارات جديدة في 6 أكتوبر تطابق "دوبلكس أقل من 8 مليون".', time: 'منذ 3 ساعات', read: false, link: '/saved-searches' },
   { id: 4, type: 'viewing', title: 'تذكير بموعد معاينة', body: 'عندك معاينة بعد يومين الساعة 11:00 ص.', time: 'أمس', read: true, link: '/my-viewings' },
   { id: 5, type: 'system', title: 'تسجيل دخول من جهاز جديد', body: 'تم تسجيل الدخول لحسابك من Chrome على Windows.', time: 'منذ 3 أيام', read: true, link: '/account/security' },
+];
+
+// تنبيهات البائع: استفسارات وحالة الإعلانات (من غير معاينات)
+export const initialOwnerNotifications = [
+  { id: 1, type: 'message', title: 'استفسار جديد', body: 'سارة محمود أرسلت استفسارًا عن فيلا بالم هيلز.', time: 'منذ 10 دقائق', read: false, link: '/inbox' },
+  { id: 2, type: 'system', title: 'إعلانك قيد المراجعة', body: 'فريق الإدارة بيراجع إعلانك وهيتم نشره بعد الموافقة.', time: 'منذ ساعتين', read: false, link: '/owner' },
+  { id: 3, type: 'message', title: 'استفسار جديد', body: 'يوسف حسن سأل عن رسوم الصيانة السنوية.', time: 'أمس', read: true, link: '/inbox' },
+  { id: 4, type: 'system', title: 'تسجيل دخول من جهاز جديد', body: 'تم تسجيل الدخول لحسابك من Chrome على Windows.', time: 'منذ 3 أيام', read: true, link: '/account/security' },
 ];
 
 export const initialSavedSearches = [

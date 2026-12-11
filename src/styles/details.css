@@ -33,3 +33,5 @@
 .pd__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:960px){.pd__grid{grid-template-columns:1fr}.pd__side{position:static}.pd__cards{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.pd__specs{grid-template-columns:1fr 1fr}.pd__specs div:nth-child(3){border-inline-start:0}.pd__specs div:nth-child(n+3){border-top:1px solid #dfe2da}.pd__cards{grid-template-columns:1fr}.pd__title{flex-direction:column}.pd__title h1{font-size:23px}}
+
+.pd__note{margin:0;padding:12px 14px;border-radius:10px;background:#f1f3ee;color:#46544e;font-size:14px;line-height:1.8}

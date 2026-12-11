@@ -19,7 +19,7 @@ const OWNER_SHORTCUTS = [
 
 const SHORTCUTS = [
   [CalendarCheck, "معايناتي", "المواعيد القادمة والسابقة", "/my-viewings"],
-  [MessageSquare, "الاستفسارات", "ردود الملاك على رسائلك", "/inbox"],
+  [Heart, "المفضلة", "العقارات اللي حفظتها", "/favorites"],
   [Bookmark, "البحث المحفوظ", "تنبيهات العقارات الجديدة", "/saved-searches"],
   [Bell, "التنبيهات", "آخر التحديثات", "/notifications"],
 ];

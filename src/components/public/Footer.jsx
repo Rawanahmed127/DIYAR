@@ -1,8 +1,34 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/diyar-logo-light.png";
+import darkLogo from "../../assets/diyar-logo-transparent.png";
 import { Mail, Phone, MapPin } from "lucide-react";
 
-export default function Footer() {
+export default function Footer({ variant }) {
+  if (variant === "light") {
+    return (
+      <footer className="lf">
+        <div className="lf__inner">
+          <div className="lf__top">
+            <div className="lf__brand">
+              <Link to="/"><img src={darkLogo} alt="ديار" /></Link>
+              <p>أماكن أجمل. وحياة أفضل.</p>
+            </div>
+            <nav className="lf__nav" aria-label="روابط الفوتر">
+              <Link to="/about">من نحن</Link>
+              <Link to="/contact">تواصل معنا</Link>
+              <Link to="/privacy">الخصوصية</Link>
+              <Link to="/terms">الشروط</Link>
+            </nav>
+          </div>
+          <div className="lf__bottom">
+            <span>© {new Date().getFullYear()} ديار. جميع الحقوق محفوظة.</span>
+            <span>لخطواتك القادمة · مصر</span>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="footer">
       <div className="footer__inner">

@@ -2,9 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import {
   initialViewings,
   initialNotifications,
+  initialOwnerNotifications,
   initialSavedSearches,
   initialInquiries,
 } from '../data/member4Data';
+
+import { useAuth } from './AuthContext';
 
 const Member4Context = createContext(null);
 
@@ -29,7 +32,13 @@ function usePersisted(key, initial) {
 
 export function Member4Provider({ children }) {
   const [viewings, setViewings] = usePersisted('viewings', initialViewings);
-  const [notifications, setNotifications] = usePersisted('notifications', initialNotifications);
+  const { user } = useAuth();
+  const isOwner = user?.role === 'owner';
+  // تنبيهات كل دور محفوظة لوحدها
+  const [notifications, setNotifications] = usePersisted(
+    isOwner ? 'notifications:owner' : 'notifications',
+    isOwner ? initialOwnerNotifications : initialNotifications
+  );
   const [savedSearches, setSavedSearches] = usePersisted('savedSearches', initialSavedSearches);
   const [inquiries, setInquiries] = usePersisted('inquiries', initialInquiries);
 

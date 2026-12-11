@@ -5,14 +5,15 @@ const items = [
   { to: "/account", label: "البيانات الشخصية", end: true },
   { to: "/account/security", label: "كلمة المرور والأمان" },
   { to: "/account/notifications", label: "تفضيلات التنبيهات" },
-  { to: "/account/saved-searches", label: "معايير البحث المحفوظة" },
-  { to: "/account/properties", label: "عقاراتي" },
-  { to: "/favorites", label: "المفضلة" },
+  { to: "/account/saved-searches", label: "معايير البحث المحفوظة", roles: ["buyer"] },
+  { to: "/account/properties", label: "عقاراتي", roles: ["owner"] },
+  { to: "/favorites", label: "المفضلة", roles: ["buyer"] },
 ];
 
 export default function AccountSidebar() {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
+  const visible = items.filter((i) => !i.roles || i.roles.includes(user?.role));
 
   const handleLogout = () => {
     logout();
@@ -24,7 +25,7 @@ export default function AccountSidebar() {
       <h2>حسابي</h2>
 
       <nav className="account-nav" aria-label="أقسام الحساب">
-        {items.map((item) => (
+        {visible.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

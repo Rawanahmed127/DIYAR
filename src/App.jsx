@@ -6,7 +6,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import RequireRole from "./components/RequireRole";
+import RequireRole, { GuestOnly } from "./components/RequireRole";
 import PropertiesPage from "./pages/public/PropertiesPage";
 import PropertyDetailsPage from "./pages/public/PropertyDetailsPage";
 import FavoritesPage from "./pages/public/FavoritesPage";
@@ -124,12 +124,14 @@ export default function App() {
           path="/report-sent"
           element={<ReportSentPage onExplore={home} onBack={back} />}
         />
-        <Route
-          path="/register-owner"
-          element={
-            <OwnerRegisterPage onSubmit={async (d) => { registerOwner(d); navigate("/login", { state: { notice: "تم استلام طلبك. سيتمكن حسابك من نشر الإعلانات بعد موافقة الإدارة." } }); }} />
-          }
-        />
+        <Route element={<GuestOnly />}>
+          <Route
+            path="/register-owner"
+            element={
+              <OwnerRegisterPage onSubmit={async (d) => { registerOwner(d); navigate("/login", { state: { notice: "تم استلام طلبك. سيتمكن حسابك من نشر الإعلانات بعد موافقة الإدارة." } }); }} />
+            }
+          />
+        </Route>
         <Route
           path="/deleted"
           element={
@@ -160,9 +162,11 @@ export default function App() {
             />
           }
         />
-        <Route path="/account" element={<AccountLayout />}>
-          <Route index element={<ProfilePage />} />
-          <Route path="security" element={<SecurityPage />} />
+        <Route element={<RequireRole roles={["buyer", "owner"]} />}>
+          <Route path="/account" element={<AccountLayout />}>
+            <Route index element={<ProfilePage />} />
+            <Route path="security" element={<SecurityPage />} />
+          </Route>
         </Route>
 
         {/* member 3: المالك والأدمن */}
@@ -171,7 +175,9 @@ export default function App() {
         <Route path="/property/:id" element={<PropertyDetailsPage />} />
         <Route path="/agents" element={<AgentsPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/favorites" element={<FavoritesPage />} />
+        <Route element={<RequireRole role="buyer" guest />}>
+          <Route path="/favorites" element={<FavoritesPage />} />
+        </Route>
         <Route path="/search" element={<Navigate to="/properties" replace />} />
 
         <Route element={<RequireRole role="owner" />}>
@@ -189,17 +195,29 @@ export default function App() {
         </Route>
 
         {/* member 4: المعاينات والتنبيهات */}
-        <Route element={<Member4Layout />}>
-          <Route path="/book-viewing/:propertyId?" element={<BookViewing />} />
-          <Route path="/my-viewings" element={<MyViewings />} />
-          <Route path="/saved-searches" element={<SavedSearches />} />
-          <Route path="/notifications" element={<NotificationsCenter />} />
-          <Route path="/notifications/empty" element={<NoNotifications />} />
-          <Route path="/inbox" element={<Inbox />} />
-          <Route path="/reply-sent" element={<ReplySent />} />
-          <Route path="/confirm-end-session" element={<ConfirmEndSession />} />
-          <Route path="/viewing-request-sent" element={<ViewingRequestSent />} />
-          <Route path="/viewing-cancelled" element={<ViewingCancelled />} />
+        <Route element={<RequireRole role="buyer" />}>
+          <Route element={<Member4Layout />}>
+            <Route path="/book-viewing/:propertyId?" element={<BookViewing />} />
+            <Route path="/my-viewings" element={<MyViewings />} />
+            <Route path="/saved-searches" element={<SavedSearches />} />
+            <Route path="/viewing-request-sent" element={<ViewingRequestSent />} />
+            <Route path="/viewing-cancelled" element={<ViewingCancelled />} />
+          </Route>
+        </Route>
+        {/* البائع بس: الاستفسارات الواردة */}
+        <Route element={<RequireRole role="owner" />}>
+          <Route element={<Member4Layout />}>
+            <Route path="/inbox" element={<Inbox />} />
+            <Route path="/reply-sent" element={<ReplySent />} />
+          </Route>
+        </Route>
+        {/* مشتري وبائع */}
+        <Route element={<RequireRole roles={["buyer", "owner"]} />}>
+          <Route element={<Member4Layout />}>
+            <Route path="/notifications" element={<NotificationsCenter />} />
+            <Route path="/notifications/empty" element={<NoNotifications />} />
+            <Route path="/confirm-end-session" element={<ConfirmEndSession />} />
+          </Route>
         </Route>
 
         {/* لينكات سايدبار الحساب */}
