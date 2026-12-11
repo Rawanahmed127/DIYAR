@@ -29,6 +29,7 @@ import SessionEndedPage from "./pages/member 5/SessionEndedPage";
 import InquirySentPage from "./pages/member 5/InquirySentPage";
 
 import { member3Routes } from "./pages/member 3/routes";
+import { member4Routes } from "./pages/member 4/routes";
 import AccountLayout from "./components/account/AccountLayout";
 import ProfilePage from "./pages/account/ProfilePage";
 import SecurityPage from "./pages/account/SecurityPage";
@@ -138,6 +139,7 @@ export default function App() {
           <Route path="security" element={<SecurityPage />} />
         </Route>
         {member3Routes}
+        {member4Routes}
         <Route path="/dashboard" element={<Navigate to="/owner" replace />} />
         <Route path="/add-property" element={<Navigate to="/owner/properties/new" replace />} />
 
