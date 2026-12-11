@@ -1,25 +1,29 @@
 import { Route } from 'react-router-dom';
-import Member4Layout from './Layout.jsx';
-import { SuccessState } from './components/ui.jsx';
-import BookViewing from './pages/BookViewing.jsx';
-import Inbox from './pages/Inbox.jsx';
-import MyViewings from './pages/MyViewings.jsx';
-import Notifications from './pages/Notifications.jsx';
-import SavedSearches from './pages/SavedSearches.jsx';
+import Member4Layout from '../../components/member4/Member4Layout';
+import BookViewing from './BookViewing';
+import MyViewings from './MyViewings';
+import SavedSearches from './SavedSearches';
+import NotificationsCenter from './NotificationsCenter';
+import NoNotifications from './NoNotifications';
+import Inbox from './Inbox';
+import ReplySent from './ReplySent';
+import ConfirmEndSession from './ConfirmEndSession';
+import ViewingRequestSent from './ViewingRequestSent';
+import ViewingCancelled from './ViewingCancelled';
 
-const pages = [
-  { path: '/appointments/book', element: <BookViewing /> }, // 16
-  { path: '/appointments', element: <MyViewings /> }, // 17 + 35
-  { path: '/account/saved-searches', element: <SavedSearches /> }, // 18
-  { path: '/notifications', element: <Notifications /> }, // 19 + 27
-  { path: '/inbox', element: <Inbox /> }, // 28
-  { path: '/inbox/sent', element: <SuccessState title="تم إرسال الرد" text="ردك وصل لصاحب الاستفسار." to="/inbox" action="الرجوع للوارد" /> }, // 29
-  { path: '/appointments/sent', element: <SuccessState title="تم إرسال طلب المعاينة" text="هنبعتلك تنبيه أول ما الميعاد يتأكد." to="/appointments" action="عرض معايناتي" /> }, // 43
-  { path: '/appointments/cancelled', element: <SuccessState title="تم إلغاء المعاينة" text="تقدر تحجز ميعاد جديد في أي وقت." to="/appointments" action="الرجوع لمعايناتي" /> }, // 54
-];
-
+// Member 4 — Appointments & Notifications
+// الاستخدام: <Routes>{member4Routes}</Routes>
 export const member4Routes = (
   <Route element={<Member4Layout />}>
-    {pages.map((p) => <Route key={p.path} path={p.path} element={p.element} />)}
+    <Route path="/book-viewing/:propertyId?" element={<BookViewing />} />     {/* 16 */}
+    <Route path="/my-viewings" element={<MyViewings />} />                    {/* 17 + 35 */}
+    <Route path="/saved-searches" element={<SavedSearches />} />              {/* 18 */}
+    <Route path="/notifications" element={<NotificationsCenter />} />         {/* 19 */}
+    <Route path="/notifications/empty" element={<NoNotifications />} />       {/* 27 */}
+    <Route path="/inbox" element={<Inbox />} />                               {/* 28 */}
+    <Route path="/reply-sent" element={<ReplySent />} />                      {/* 29 */}
+    <Route path="/confirm-end-session" element={<ConfirmEndSession />} />     {/* 36 */}
+    <Route path="/viewing-request-sent" element={<ViewingRequestSent />} />   {/* 43 */}
+    <Route path="/viewing-cancelled" element={<ViewingCancelled />} />        {/* 54 */}
   </Route>
 );

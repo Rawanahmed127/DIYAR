@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ConfirmModal } from "../member 4/components/ui";
 import AccountShell from "../../components/account/AccountShell";
 import PasswordField from "../../components/auth/PasswordField";
 import { mockSessions } from "../../data/mockAccount";
@@ -14,9 +12,6 @@ export default function SecurityPage() {
   const [form, setForm] = useState(emptyForm);
   const [message, setMessage] = useState("");
   const [sessions, setSessions] = useState(mockSessions);
-
-  const [selected, setSelected] = useState(null);
-  const navigate = useNavigate();
 
   const mismatch = form.confirm !== "" && form.password !== form.confirm;
   const valid = form.current !== "" && isStrong(form.password) && form.password === form.confirm;
@@ -91,7 +86,7 @@ export default function SecurityPage() {
               {s.current ? (
                 <span className="badge">هذا الجهاز</span>
               ) : (
-                <button type="button" className="btn-secondary" onClick={() => setSelected(s)}>
+                <button type="button" className="btn-secondary" onClick={() => endSession(s.id)}>
                   إنهاء الجلسة
                 </button>
               )}
@@ -109,15 +104,6 @@ export default function SecurityPage() {
           </button>
         </div>
       </section>
-      {selected && (
-        <ConfirmModal
-          title="تأكيد إنهاء الجلسة"
-          text={`هيتم تسجيل الخروج من ${selected.device}.`}
-          confirmLabel="إنهاء الجلسة"
-          onClose={() => setSelected(null)}
-          onConfirm={() => { endSession(selected.id); setSelected(null); navigate("/session-ended"); }}
-        />
-      )}
     </AccountShell>
   );
 }
