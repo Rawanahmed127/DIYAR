@@ -24,6 +24,7 @@ const emit = (next) => { catalog = next; subs.forEach((f) => f()); };
 
 export async function loadCatalog(force = false) {
   if (catalog.loading || (catalog.loaded && !force)) return;
+  // لو عندنا نتائج قديمة بنحدّثها في الخلفية من غير ما نرجّع شاشة "جاري التحميل"
   emit({ ...catalog, loading: true });
   try {
     const items = [];
@@ -34,16 +35,31 @@ export async function loadCatalog(force = false) {
     }
     emit({ items, loading: false, loaded: true });
   } catch {
-    emit({ items: catalog.items, loading: false, loaded: false });
+    emit({ items: catalog.items, loading: false, loaded: catalog.loaded });
   }
 }
 
 const subscribe = (f) => (subs.add(f), () => subs.delete(f));
 
+const REFRESH_MS = 60 * 1000;
+
 export const useCatalog = () => {
   const c = useSyncExternalStore(subscribe, () => catalog);
-  useEffect(() => { loadCatalog(); }, []);
-  return { items: c.items, loading: c.loading || !c.loaded };
+  useEffect(() => {
+    // كل ما صفحة تتفتح نجيب أحدث العقارات المنشورة (عشان اللي الأدمن وافق عليه ظهر)،
+    // ونحدّث كل دقيقة ولما المشتري يرجع للتاب
+    loadCatalog(true);
+    const refresh = () => { if (document.visibilityState === "visible") loadCatalog(true); };
+    const timer = setInterval(refresh, REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  return { items: c.items, loading: !c.loaded };
 };
 export const usePublished = () => useCatalog().items;
 

@@ -9,8 +9,10 @@ import Modal from '../../components/dashboard/Modal';
 import { REQUESTS, money } from '../../services/listings';
 import { assetUrl, del, post } from '../../services/api';
 import { useApi } from '../../services/useApi';
+import { useAuth } from '../../context/AuthContext';
 
 export default function OwnerDashboard() {
+  const { user } = useAuth();
   const { data, loading, error, reload } = useApi('/owner/properties');
   const inquiries = useApi('/inquiries').data || [];
   const mine = data?.items || [];
@@ -36,6 +38,7 @@ export default function OwnerDashboard() {
       <PageHead title="عقاراتي" subtitle="تابع حالة إعلاناتك ومشاهداتها">
         <Link className="btn" to="/owner/properties/new">+ إضافة عقار</Link>
       </PageHead>
+      {user?.pendingOwner && <p className="note" role="status">حسابك كبائع بانتظار موافقة الإدارة. تقدر تضيف عقاراتك وتجهّزها من دلوقتي، وهتتنشر بعد تفعيل حسابك ومراجعة كل إعلان.</p>}
       {(error || failed) && <p className="note bad" role="alert">{failed || error.message}</p>}
       <StatCards items={[['إجمالي العقارات', mine.length], ['مشاهدات الإعلانات', sum('views')], ['قيد المراجعة', count('pending')], ['الاستفسارات', sum('inquiries')]]} />
       <section className="card" id="listings">

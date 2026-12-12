@@ -19,7 +19,6 @@ npm run dev               # http://localhost:5000/api/health
 npm run reset -- --yes    # بيمسح كل الجداول + صور uploads/ ويرجّع الأدمن بس
 ```
 
-> أكواد التحقق (تأكيد الإيميل / نسيت الباسورد) بتتطبع في الـ Terminal طالما SMTP مش مضبوط.
 
 ## 3) ربط الفرونت
 العميل في `frontend/src/services/api.js`، والـ proxy متظبط في `frontend/vite.config.js`.
@@ -27,11 +26,9 @@ npm run reset -- --yes    # بيمسح كل الجداول + صور uploads/ و�
 ## 4) خريطة الـ API
 | الفرونت | Endpoint |
 |---|---|
-| Register / Owner register | `POST /api/auth/register` · `POST /api/auth/register-owner` |
-| Verify email / reset code | `POST /api/auth/verify-code` `{email,code,purpose}` → `{ok}` أو `{ok:false,reason:'invalid'|'expired'}` |
+| Register / Owner register | `POST /api/auth/register` · `POST /api/auth/register-owner` (من غير أي كود تحقق) |
 | Resend code | `POST /api/auth/resend-code` |
 | Login / Logout / Me | `POST /api/auth/login` · `POST /api/auth/logout` · `GET /api/auth/me` |
-| Forgot / Reset | `POST /api/auth/forgot-password` · `POST /api/auth/reset-password` `{email,code,password}` |
 | Profile / Security | `GET /api/account` · `PUT /api/account/profile` · `PUT /api/account/password` · `GET/DELETE /api/account/sessions[/:id]` |
 | Properties (بحث) | `GET /api/properties?deal=sale&type=villa&city=&min=&max=&beds=&q=&sort=&page=` |
 | Property details | `GET /api/properties/:id` |

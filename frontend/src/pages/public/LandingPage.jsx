@@ -7,6 +7,7 @@ import Footer from "../../components/public/Footer";
 import PropertyCard from "../../components/public/PropertyCard";
 import { CITIES, usePublished, TYPES } from "../../data/properties";
 import { useApi } from "../../services/useApi";
+import { useAuth } from "../../context/AuthContext";
 import heroImg from "../../assets/Modern-villa.png";
 import "../../styles/landing-page.css";
 
@@ -26,6 +27,7 @@ const fade = (delay = 0) => ({
 export default function LandingPage() {
   const navigate = useNavigate();
   const all = usePublished();
+  const { user } = useAuth();
   const { data: cityCounts } = useApi("/properties/cities");
   const hoods = (cityCounts || []).slice(0, 3); // أكتر 3 مدن فيها عقارات منشورة فعلًا
   const [deal, setDeal] = useState("sale");
@@ -167,7 +169,7 @@ export default function LandingPage() {
                 <h2>عقارك. وبداية جديدة لغيرك.</h2>
                 <p>تواصل مع المهتمين، واعرض عقارك على ديار.</p>
               </div>
-              <Link className="lx-cta__btn" to="/add-property">اعرض عقارك</Link>
+              <Link className="lx-cta__btn" to={user ? "/add-property" : "/register?role=owner"}>اعرض عقارك</Link>
             </motion.div>
           </div>
         </section>

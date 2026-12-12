@@ -277,3 +277,11 @@ body {
 }
 .auth-form__demo{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:#e9eee3;color:#183a30;font-size:13px;line-height:1.7}
 .auth-form__demo--err{background:#f8e9e6;color:#9d3b30}
+
+/* ---------- اختيار نوع الحساب (مشتري / بائع) ---------- */
+.auth-role { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.auth-role button {
+  padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff;
+  color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.auth-role button[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }

@@ -22,7 +22,7 @@ const addAction = (role) =>
   role === "admin" ? null
   : role === "owner" ? { to: "/owner/properties/new", label: "إضافة عقار" }
   : role === "buyer" ? null
-  : { to: "/add-property", label: "أضف عقارك" };
+  : { to: "/register?role=owner", label: "أضف عقارك" };
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

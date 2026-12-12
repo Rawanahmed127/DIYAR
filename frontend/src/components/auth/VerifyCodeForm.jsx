@@ -49,7 +49,10 @@ export default function VerifyCodeForm({ config }) {
   const handleResend = async () => {
     setLoading(true);
     try {
-      await resendCode({ email, purpose: config.purpose });
+      const r = config.resend
+        ? await config.resend({ email, challenge: state?.challenge })
+        : await resendCode({ email, purpose: config.purpose });
+      if (r && r.ok === false) return;
       setCode("");
       setStatus("idle");
       setLocalError("");
@@ -71,9 +74,12 @@ export default function VerifyCodeForm({ config }) {
     setLocalError("");
     setLoading(true);
     try {
-      const res = await verifyCode({ email, code, purpose: config.purpose });
+      const res = config.verify
+        ? await config.verify({ email, code, challenge: state?.challenge })
+        : await verifyCode({ email, code, purpose: config.purpose });
       if (res.ok) {
-        navigate(config.next, { state: { email, code } });
+        if (config.onSuccess) config.onSuccess(res, state);
+        else navigate(config.next, { state: { email, code } });
       } else {
         setStatus(res.reason === "expired" ? "expired" : "invalid");
       }

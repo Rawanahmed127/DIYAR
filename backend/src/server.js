@@ -10,6 +10,8 @@ try {
   await c.ping();
   c.release();
   console.log(`✅ MySQL connected → ${process.env.DB_NAME}@${process.env.DB_HOST}`);
+  const [[counts]] = await pool.query('SELECT (SELECT COUNT(*) FROM users) AS users, (SELECT COUNT(*) FROM properties) AS properties');
+  console.log(`📊 محتوى القاعدة دلوقتي: ${counts.users} مستخدم · ${counts.properties} عقار`);
 } catch (e) {
   console.error('❌ فشل الاتصال بـ MySQL:', e.message);
   console.error('   راجعي بيانات .env (DB_USER / DB_PASSWORD / DB_NAME) وإن الـ schema اتنفذ في Workbench.');

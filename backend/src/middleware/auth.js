@@ -17,9 +17,10 @@ async function load(req) {
   const u = await one('SELECT * FROM users WHERE id = ?', [p.uid]);
   if (!u) throw unauthorized();
   if (u.status === 'suspended') throw forbidden('تم إيقاف هذا الحساب. تواصل مع الإدارة.');
+  if (u.role === 'owner' && u.status === 'pending') throw forbidden('حسابك بانتظار موافقة الإدارة.');
   query('UPDATE sessions SET last_active = NOW() WHERE id = ?', [p.sid]).catch(() => {});
-  // البائع قبل موافقة الأدمن بيشتغل كمشتري (زي الفرونت)
-  const effectiveRole = u.role === 'owner' && u.status !== 'active' ? 'buyer' : u.role;
+  // البائع بيشوف واجهة البائع من أول لحظة، لكن النشر للعامة بيستنى موافقة الأدمن على حسابه (بتتفحص عند الموافقة على الإعلان)
+  const effectiveRole = u.role;
   return { ...u, effectiveRole, sid: p.sid };
 }
 

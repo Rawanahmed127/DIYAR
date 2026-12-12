@@ -33,7 +33,8 @@ export default function HomePage() {
   const favs = useFavorites();
   const saved = all.filter((p) => favs.includes(p.id)).slice(0, 4);
   const latest = [...all].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 4);
-  const picks = all.filter((p) => p.featured);
+  // المميزة الأول، وبعدها باقي العقارات المنشورة (مفيش شاشة فاضية لو الأدمن ما ميّزش حاجة)
+  const picks = [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, 4);
   const owner = user.role === "owner";
   const mine = useApi("/owner/properties", undefined, { skip: !owner }).data?.items || [];
   const count = (s) => mine.filter((x) => x.status === s).length;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { homeFor, useAuth } from "../../context/AuthContext";
 import { motion } from "framer-motion";
 import AuthHeader from "../../components/auth/AuthHeader";
@@ -7,7 +7,7 @@ import FormField from "../../components/auth/FormField";
 import PasswordField from "../../components/auth/PasswordField";
 import SubmitButton from "../../components/auth/SubmitButton";
 import AuthFooterLink from "../../components/auth/AuthFooterLink";
-import { panelVariants, itemVariants } from "../../components/auth/animations";
+import { panelVariants } from "../../components/auth/animations";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -25,7 +25,6 @@ export default function LoginPage() {
     try {
       setError("");
       const res = await login(form.email, form.password);
-      if (res.needsVerification) return navigate("/verify-email", { state: { email: res.email } });
       if (res.error) return setError(res.error);
       navigate(from || homeFor(res.user.role), { replace: true });
     } finally {
@@ -64,10 +63,6 @@ export default function LoginPage() {
         onChange={handleChange}
         required
       />
-
-      <motion.div variants={itemVariants}>
-        <Link to="/forgot-password" className="auth-form__forgot">هل نسيت كلمة المرور؟</Link>
-      </motion.div>
 
       <SubmitButton loading={loading}>تسجيل الدخول</SubmitButton>
       <AuthFooterLink text="ليس لديك حساب؟" linkText="انشئ حسابك الان!" to="/register" />

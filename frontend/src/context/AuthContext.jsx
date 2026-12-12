@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener("diyar:unauthorized", clear);
   }, [clear]);
 
-  // بترجّع { user } أو { error } أو { needsVerification, email }
+  // بترجّع { user } أو { error }
   const login = useCallback(async (email, password) => {
     try {
       const d = await api("/auth/login", { method: "POST", body: { email, password } });
@@ -52,7 +52,6 @@ export function AuthProvider({ children }) {
       return { user: d.user };
     } catch (e) {
       if (!(e instanceof ApiError)) throw e;
-      if (e.data?.needsVerification) return { needsVerification: true, email: e.data.email || email, error: e.message };
       return { error: e.message };
     }
   }, []);

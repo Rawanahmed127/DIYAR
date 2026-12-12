@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
 import AccountShell from "../../components/account/AccountShell";
 import SelectField from "../../components/account/SelectField";
 import FormField from "../../components/auth/FormField";
@@ -117,11 +116,6 @@ export default function ProfilePage() {
 
           <div className="account-email">
             <FormField label="البريد الإلكتروني" id="email" type="email" value={profile?.email || ""} readOnly />
-            <div className="account-email__meta">
-              {profile?.emailVerified && (
-                <span className="badge"><Check size={12} strokeWidth={3} /> بريد موثّق</span>
-              )}
-            </div>
           </div>
 
           <div className="account-row">

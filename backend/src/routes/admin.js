@@ -46,6 +46,10 @@ r.post('/reviews/:id/approve', wrap(async (req, res) => {
   const p = await one('SELECT * FROM properties WHERE id = ?', [req.params.id]);
   if (!p) throw notFound('الإعلان غير موجود');
   const kind = p.request_type || 'new';
+  if (kind !== 'delete') {
+    const o = await one('SELECT status FROM users WHERE id = ?', [p.owner_id]);
+    if (o && o.status !== 'active') throw bad('حساب البائع لسه مش مفعّل. فعّليه الأول من المراجعة ← حسابات البائعين.');
+  }
   if (kind === 'delete') {
     await query('DELETE FROM properties WHERE id = ?', [p.id]);
     await notify(p.owner_id, { type: 'system', title: 'تم حذف إعلانك', body: p.title, link: '/owner' });

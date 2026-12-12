@@ -11,7 +11,7 @@ import PropertiesPage from "./pages/public/PropertiesPage";
 import PropertyDetailsPage from "./pages/public/PropertyDetailsPage";
 import FavoritesPage from "./pages/public/FavoritesPage";
 import AdminUsers from "./pages/admin/AdminUsers";
-import { registerOwnerApi } from "./services/authApi";
+import { registerBuyer, registerOwnerApi } from "./services/authApi";
 import AgentsPage from "./pages/public/AgentsPage";
 import AboutPage from "./pages/public/AboutPage";
 import AdminReports from "./pages/admin/AdminReports";
@@ -21,12 +21,6 @@ import AuthLayout from "./components/auth/AuthLayout";
 
 import LoginPage from "./pages/public/LoginPage";
 import RegisterPage from "./pages/public/RegisterPage";
-import ForgotPasswordPage from "./pages/public/ForgotPasswordPage";
-import VerifyCodePage from "./pages/public/VerifyCodePage";
-import ResetPasswordPage from "./pages/public/ResetPasswordPage";
-import PasswordUpdatedPage from "./pages/public/PasswordUpdatedPage";
-import VerifyEmailPage from "./pages/public/VerifyEmailPage";
-import EmailVerifiedPage from "./pages/public/EmailVerifiedPage";
 
 import ContactPage from "./pages/support/ContactPage";
 import SentPage from "./pages/support/SentPage";
@@ -62,12 +56,6 @@ import SecurityPage from "./pages/account/SecurityPage";
 const authRoutes = [
   ["/login", LoginPage],
   ["/register", RegisterPage],
-  ["/forgot-password", ForgotPasswordPage],
-  ["/verify-code", VerifyCodePage],
-  ["/reset-password", ResetPasswordPage],
-  ["/password-updated", PasswordUpdatedPage],
-  ["/verify-email", VerifyEmailPage],
-  ["/email-verified", EmailVerifiedPage],
 ];
 
 export default function App() {
@@ -127,7 +115,7 @@ export default function App() {
           <Route
             path="/register-owner"
             element={
-              <OwnerRegisterPage onSubmit={async (d) => { await registerOwnerApi(d); navigate("/verify-email", { state: { email: d.email } }); }} />
+              <OwnerRegisterPage onSubmit={async (d) => { await (d.role === "seeker" ? registerBuyer : registerOwnerApi)(d); navigate("/login", { state: { notice: d.role === "seeker" ? "تم إنشاء حسابك، سجّل الدخول." : "تم استلام طلبك كبائع. هتقدر تدخل بعد ما الإدارة تفعّل حسابك." } }); }} />
             }
           />
         </Route>

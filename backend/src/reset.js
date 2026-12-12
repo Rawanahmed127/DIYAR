@@ -12,7 +12,7 @@ if (!process.argv.includes('--yes')) {
 }
 
 const TABLES = ['contact_messages', 'reports', 'saved_searches', 'notifications', 'inquiry_messages', 'inquiries',
-  'viewings', 'favorites', 'property_images', 'properties', 'sessions', 'email_codes', 'users'];
+  'viewings', 'favorites', 'property_images', 'properties', 'sessions', 'users'];
 
 try {
   await query('SET FOREIGN_KEY_CHECKS = 0');

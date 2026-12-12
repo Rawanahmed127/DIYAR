@@ -10,7 +10,7 @@ USE diyar;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS contact_messages, reports, saved_searches, notifications,
   inquiry_messages, inquiries, viewings, favorites, property_images, properties,
-  sessions, email_codes, users;
+  sessions, users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ---------- المستخدمين ----------
@@ -29,19 +29,6 @@ CREATE TABLE users (
   created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_users_role_status (role, status)
-) ENGINE=InnoDB;
-
--- أكواد التحقق (تأكيد الإيميل / استرجاع كلمة المرور)
-CREATE TABLE email_codes (
-  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  email      VARCHAR(190) NOT NULL,
-  purpose    ENUM('verify_email','reset_password') NOT NULL,
-  code_hash  VARCHAR(255) NOT NULL,
-  attempts   TINYINT UNSIGNED NOT NULL DEFAULT 0,
-  expires_at DATETIME NOT NULL,
-  used       TINYINT(1) NOT NULL DEFAULT 0,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_codes (email, purpose)
 ) ENGINE=InnoDB;
 
 -- جلسات تسجيل الدخول (صفحة الأمان: الأجهزة المتصلة)
