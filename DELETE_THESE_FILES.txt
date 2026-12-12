@@ -1,0 +1,5 @@
+امسحي الملفات دي من مشروعك (اتشالت لأنها بيانات/صفحات وهمية):
+  backend/database/seed_users.sql
+  frontend/src/pages/activity/ConfirmEndSession.jsx
+  frontend/src/pages/activity/EndSessionModal.jsx
+وبعد كده تقدري تمسحي الملف ده كمان.
